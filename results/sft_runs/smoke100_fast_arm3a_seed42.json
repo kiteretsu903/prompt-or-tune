@@ -1,0 +1,83 @@
+{
+  "status": "completed",
+  "run_name": "smoke100_fast_arm3a_seed42",
+  "arm": "arm3a_sft_matched",
+  "seed": 42,
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "lora_r": 32,
+  "lora_alpha": 64,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "epochs": [
+    {
+      "epoch": 1,
+      "adapter_path": "/adapters/smoke100_fast_arm3a_seed42/epoch1",
+      "adapter_digest": "516460611e6612c19f2ebe5beab66bb794f80f0cd4f83e6286fd39b4c1fdebf8",
+      "train_loss_mean": 1.6798839786051891,
+      "train_loss_last_20": 1.6798839786051891,
+      "optimizer_steps": 4
+    }
+  ],
+  "optimizer_steps": 4,
+  "step_losses": [
+    2.4210374486414534,
+    2.318662271072098,
+    1.016687863647656,
+    0.9631483310595491
+  ],
+  "effective_batch_size": 32,
+  "data_stats": {
+    "total_input_rows": 6115,
+    "excluded_few_shot_count": 4,
+    "excluded_few_shot_ids": [
+      "bird_train_00027",
+      "bird_train_00086",
+      "bird_train_00289",
+      "bird_train_01012"
+    ],
+    "excluded_db_count": 383,
+    "retained_count": 100,
+    "unique_db_count": 46
+  },
+  "token_stats": {
+    "total_examples": 100,
+    "kept_examples": 100,
+    "dropped_over_max_len": 0,
+    "dropped_by_db": {},
+    "token_p50": 3042.5,
+    "token_p95": 5065.9,
+    "token_max": 7201,
+    "prompt_tokens_mean": 2960.44,
+    "completion_tokens_mean": 73.15
+  },
+  "config": {
+    "epochs": 1,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.05,
+    "warmup_steps": 1,
+    "lr_scheduler": "cosine",
+    "micro_batch_size": 1,
+    "grad_accum_steps": 32,
+    "gradient_checkpointing": false,
+    "max_grad_norm": 1.0,
+    "max_seq_length": 8192,
+    "max_examples": 100,
+    "exclude_db_ids": [
+      "works_cycles"
+    ],
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa"
+  },
+  "persisted_gpu_wall_s": 67.381174062,
+  "gpu_wall_s": 69.327356215,
+  "estimated_gpu_cost_usd": 0.076052109767855
+}

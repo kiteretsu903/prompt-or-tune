@@ -1,0 +1,159 @@
+{
+  "version": "bird-sql-splits-v1",
+  "sources": {
+    "train_filtered": "hf://birdsql/bird23-train-filtered/data/train-00000-of-00001.jsonl",
+    "sealed_test": "https://bird-bench.oss-cn-beijing.aliyuncs.com/dev.zip (dev_20240627/dev.json)",
+    "sealed_minidev": "hf://birdsql/bird_mini_dev/data/mini_dev_sqlite.jsonl"
+  },
+  "hygiene": {
+    "db_disjoint_train_dev": true,
+    "db_disjoint_train_test": true,
+    "db_disjoint_dev_test": true,
+    "exact_norm_question_overlap_train_dev": 0,
+    "exact_norm_question_overlap_train_test": 0,
+    "exact_norm_question_overlap_dev_test": 0
+  },
+  "splits": {
+    "sft_train": {
+      "path": "data/processed/sft_train.jsonl",
+      "rows": 6115,
+      "num_dbs": 63,
+      "db_ids": [
+        "address",
+        "airline",
+        "app_store",
+        "authors",
+        "beer_factory",
+        "bike_share_1",
+        "books",
+        "car_retails",
+        "cars",
+        "chicago_crime",
+        "citeseer",
+        "codebase_comments",
+        "coinmarketcap",
+        "computer_student",
+        "cookbook",
+        "craftbeer",
+        "cs_semester",
+        "disney",
+        "donor",
+        "european_football_1",
+        "food_inspection",
+        "food_inspection_2",
+        "genes",
+        "hockey",
+        "ice_hockey_draft",
+        "image_and_language",
+        "language_corpus",
+        "law_episode",
+        "legislator",
+        "mental_health_survey",
+        "menu",
+        "mondial_geo",
+        "movie",
+        "movie_3",
+        "movie_platform",
+        "movielens",
+        "movies_4",
+        "music_platform_2",
+        "music_tracker",
+        "olympics",
+        "professional_basketball",
+        "public_review_platform",
+        "restaurant",
+        "retail_complains",
+        "retail_world",
+        "retails",
+        "sales",
+        "sales_in_weather",
+        "shakespeare",
+        "shipping",
+        "shooting",
+        "simpson_episodes",
+        "soccer_2016",
+        "social_media",
+        "software_company",
+        "student_loan",
+        "talkingdata",
+        "trains",
+        "university",
+        "video_games",
+        "works_cycles",
+        "world",
+        "world_development_indicators"
+      ],
+      "sha256": "84bf797895083ed0e895cc389f6d44fa253331c16007f6bb2175f6a9a0fa8f77"
+    },
+    "local_dev": {
+      "path": "data/processed/local_dev.jsonl",
+      "rows": 486,
+      "num_dbs": 6,
+      "db_ids": [
+        "book_publishing_company",
+        "college_completion",
+        "human_resources",
+        "regional_sales",
+        "superstore",
+        "synthea"
+      ],
+      "per_db_counts": {
+        "book_publishing_company": 63,
+        "college_completion": 45,
+        "human_resources": 47,
+        "regional_sales": 108,
+        "superstore": 82,
+        "synthea": 141
+      },
+      "sha256": "10483743f2fd1c969ac764cbe1e7d4358095d9eeb861f454f06e34e51457704a"
+    },
+    "sealed_test": {
+      "path": "data/processed/sealed_test.jsonl",
+      "rows": 1534,
+      "num_dbs": 11,
+      "db_ids": [
+        "california_schools",
+        "card_games",
+        "codebase_community",
+        "debit_card_specializing",
+        "european_football_2",
+        "financial",
+        "formula_1",
+        "student_club",
+        "superhero",
+        "thrombosis_prediction",
+        "toxicology"
+      ],
+      "difficulty_counts": {
+        "challenging": 145,
+        "moderate": 464,
+        "simple": 925
+      },
+      "sha256": "002f901f676128a7db8f952dad0f0b93a6fdeb7c51b804c63872e052e2a23d29"
+    },
+    "sealed_minidev": {
+      "path": "data/processed/sealed_minidev.jsonl",
+      "rows": 500,
+      "num_dbs": 11,
+      "db_ids": [
+        "california_schools",
+        "card_games",
+        "codebase_community",
+        "debit_card_specializing",
+        "european_football_2",
+        "financial",
+        "formula_1",
+        "student_club",
+        "superhero",
+        "thrombosis_prediction",
+        "toxicology"
+      ],
+      "difficulty_counts": {
+        "challenging": 460,
+        "moderate": 32,
+        "simple": 8
+      },
+      "sha256": "f820cf4615788b6376f396fd8b29774f8a2005e984494645e092bc8d17be8eb2"
+    }
+  }
+}

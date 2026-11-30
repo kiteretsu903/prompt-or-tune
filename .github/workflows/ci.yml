@@ -1,0 +1,25 @@
+name: Offline Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Run offline test suite
+        run: uv run pytest -q
+      - name: Run chart rendering and repeatability tests
+        run: uv run --no-sync --with matplotlib pytest -q tests/test_render_charts.py
+      - name: Run Ruff checks
+        run: uv run ruff check src modal_jobs tests scripts
+      - name: Verify frozen release snapshots
+        run: uv run python -m bird_eval.verify_release

@@ -1,0 +1,121 @@
+{
+  "freeze_version": "phase4-sealed-freeze-v1",
+  "frozen_at": "2026-11-28T19:35:00-08:00",
+  "splits_manifest_version": "bird-sql-splits-v1",
+  "splits": {
+    "sealed_test": {
+      "path": "data/processed/sealed_test.jsonl",
+      "db_root": "data/databases/dev_databases",
+      "rows": 1534,
+      "num_dbs": 11,
+      "sha256": "002f901f676128a7db8f952dad0f0b93a6fdeb7c51b804c63872e052e2a23d29"
+    },
+    "sealed_minidev": {
+      "path": "data/processed/sealed_minidev.jsonl",
+      "db_root": "data/databases/dev_databases",
+      "rows": 500,
+      "num_dbs": 11,
+      "sha256": "f820cf4615788b6376f396fd8b29774f8a2005e984494645e092bc8d17be8eb2"
+    }
+  },
+  "evaluation_contract": {
+    "sqlite_timeout_s": 30.0,
+    "readonly_sqlite_uri": true,
+    "seed": 42,
+    "zero_silent_drops": true,
+    "small_model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "small_model_max_output_tokens": 2048,
+    "frontier_model_id": "gpt-6.1-sol",
+    "frontier_reasoning_effort": "medium",
+    "frontier_max_output_tokens": 4096,
+    "frontier_pricing_usd_per_1m": {
+      "input": 2.0,
+      "cached_input": 0.1,
+      "output": 10.0,
+      "verified_date": "2026-11-28"
+    }
+  },
+  "arms": {
+    "baseline0": {
+      "runner": "bird_eval.baselines.run_tfidf_retrieval_baseline",
+      "retrieval_bank": "data/processed/sft_train.jsonl",
+      "prompt_version": "tfidf-v1",
+      "out_sealed_test": "runs/sealed_test/baseline0_tfidf.jsonl"
+    },
+    "arm0_naive_ddl": {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "prompt_version": "arm0-v1",
+      "prompt_hash_prefix": "5372082c5da8",
+      "lora_adapter_path": null,
+      "out_sealed_test": "runs/sealed_test/arm0_naive_ddl_qwen3_4b.jsonl"
+    },
+    "arm1_schema_card": {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "prompt_version": "arm1-v1",
+      "prompt_hash_prefix": "0e7e97f2fc89",
+      "lora_adapter_path": null,
+      "out_sealed_test": "runs/sealed_test/arm1_schema_card_qwen3_4b.jsonl",
+      "out_sealed_minidev": "runs/sealed_minidev/arm1_schema_card_qwen3_4b.jsonl"
+    },
+    "arm2_prompt_opt": {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "prompt_version": "arm2-v3",
+      "prompt_hash_prefix": "1d3124868483",
+      "lora_adapter_path": null,
+      "out_sealed_test": "runs/sealed_test/arm2_v3_prompt_opt_qwen3_4b.jsonl",
+      "out_sealed_minidev": "runs/sealed_minidev/arm2_v3_prompt_opt_qwen3_4b.jsonl"
+    },
+    "arm3a_sft_matched": {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "prompt_version": "arm2-v3",
+      "prompt_hash_prefix": "1d3124868483",
+      "seed": 42,
+      "selected_epoch": 2,
+      "lora_adapter_path": "/adapters/arm3a_matched_v2_seed42/epoch2",
+      "adapter_digest": "ac7ba320957ce1d342c50fa0fdf1d0a507557b578156cafdb2c45b6837c27385",
+      "out_sealed_test": "runs/sealed_test/arm3a_matched_v2_seed42_e2.jsonl",
+      "out_sealed_minidev": "runs/sealed_minidev/arm3a_matched_v2_seed42_e2.jsonl"
+    },
+    "arm3b_sft_compact_seed42": {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "prompt_version": "arm3b-v1",
+      "prompt_hash_prefix": "3b9ea584ea79",
+      "seed": 42,
+      "selected_epoch": 2,
+      "lora_adapter_path": "/adapters/arm3b_compact_v2_seed42/epoch2",
+      "adapter_digest": "9d25f3fde715a7fcd5762643fee9dc54edd33b2db6ea3dcdb0e25bb3264259cb",
+      "out_sealed_test": "runs/sealed_test/arm3b_compact_v2_seed42_e2.jsonl",
+      "out_sealed_minidev": "runs/sealed_minidev/arm3b_compact_v2_seed42_e2.jsonl"
+    },
+    "arm3b_sft_compact_seed123": {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "prompt_version": "arm3b-v1",
+      "prompt_hash_prefix": "3b9ea584ea79",
+      "seed": 123,
+      "selected_epoch": 2,
+      "lora_adapter_path": "/adapters/arm3b_compact_v2_seed123/epoch2",
+      "adapter_digest": "2b60c84b09c22b5dcfefbb8e13dd123d4a6e28ffd1a79e7747bafbbff3bcc644",
+      "out_sealed_test": "runs/sealed_test/arm3b_compact_v2_seed123_e2.jsonl"
+    },
+    "arm4_frontier": {
+      "model_id": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "max_output_tokens": 4096,
+      "prompt_version": "arm4-v3",
+      "prompt_hash_prefix": "7af9f17d3c8e",
+      "out_sealed_test": "runs/sealed_test/arm4_v3_frontier_gpt61_sol_medium.jsonl",
+      "out_sealed_minidev": "runs/sealed_minidev/arm4_v3_frontier_gpt61_sol_medium.jsonl"
+    },
+    "arm5_cascade": {
+      "primary_fast_arm": "arm2_prompt_opt",
+      "fallback_arm": "arm4_frontier",
+      "escalate_on_empty": true,
+      "trigger_rule": "not contract_valid or not readonly_safe or exec_status != 'ok' or pred_empty is True",
+      "secondary_reported_fast_arms": [
+        "arm1_schema_card",
+        "arm3a_sft_matched",
+        "arm3b_sft_compact_seed42"
+      ]
+    }
+  }
+}

@@ -1,0 +1,2159 @@
+{
+  "ledgers": [
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm2_prompt_opt"
+      ],
+      "bytes": 101851,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm2-v3"
+      ],
+      "relative_path": "counterfactual_dev/arm2_v3_qwen3_4b.jsonl",
+      "run_ids": [
+        "cf-arm2-v3"
+      ],
+      "sha256": "2bd61740689a7c3e0179f5f8c1d9a0f0d9ceda1d83fcebc2bffa199275d7bb88",
+      "split": "counterfactual_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 3.6790342728679124,
+        "ex": 0.5555555555555556,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 36,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 2,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.9444444444444444,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.12508716527750902,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 139550,
+      "total_output_tokens": 4206
+    },
+    {
+      "adapter_digests": [
+        "26861478e825fd987690221d73a861b807334eed54caa874ec5b0d71aaecd26f"
+      ],
+      "adapter_paths": [
+        "/adapters/arm3a_matched_v2_seed42/epoch1"
+      ],
+      "arms": [
+        "arm3a_sft_matched"
+      ],
+      "bytes": 96536,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm2-v3"
+      ],
+      "relative_path": "counterfactual_dev/arm3a_matched_v2_seed42_e1.jsonl",
+      "run_ids": [
+        "cf-arm3a-v2-s42-e1"
+      ],
+      "sha256": "d1a73e80e5a1cd979bba783645eef01e1ad634e2d9652bf7574f55b086c76c3d",
+      "split": "counterfactual_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 4.30820244847797,
+        "ex": 0.5833333333333334,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 36,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 2,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.9166666666666666,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.14217068079977302,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 139550,
+      "total_output_tokens": 3217
+    },
+    {
+      "adapter_digests": [
+        "ac7ba320957ce1d342c50fa0fdf1d0a507557b578156cafdb2c45b6837c27385"
+      ],
+      "adapter_paths": [
+        "/adapters/arm3a_matched_v2_seed42/epoch2"
+      ],
+      "arms": [
+        "arm3a_sft_matched"
+      ],
+      "bytes": 96020,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm2-v3"
+      ],
+      "relative_path": "counterfactual_dev/arm3a_matched_v2_seed42_e2.jsonl",
+      "run_ids": [
+        "cf-arm3a-v2-s42-e2"
+      ],
+      "sha256": "9ec19c24358fd997d7f3d36206646b79aec8fa0e4341c9cdfb241937698cf611",
+      "split": "counterfactual_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 5.557741788237214,
+        "ex": 0.6111111111111112,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 36,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 1,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.9166666666666666,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.18340547901182808,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 139550,
+      "total_output_tokens": 3098
+    },
+    {
+      "adapter_digests": [
+        "9d25f3fde715a7fcd5762643fee9dc54edd33b2db6ea3dcdb0e25bb3264259cb"
+      ],
+      "adapter_paths": [
+        "/adapters/arm3b_compact_v2_seed42/epoch2"
+      ],
+      "arms": [
+        "arm3b_sft_compact"
+      ],
+      "bytes": 90029,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm3b-v1"
+      ],
+      "relative_path": "counterfactual_dev/arm3b_compact_v2_seed42_e2.jsonl",
+      "run_ids": [
+        "cf-arm3b-v2-s42-e2"
+      ],
+      "sha256": "e318b7f3276b018f2b22bbb26f4c32d8ff46d58021dfac07d10ee0d9977a364b",
+      "split": "counterfactual_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 5.568921040135376,
+        "ex": 0.5277777777777778,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 36,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 1,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.8888888888888888,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.17820547328433203,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 106430,
+      "total_output_tokens": 2431
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm4_frontier"
+      ],
+      "bytes": 99290,
+      "model_ids": [
+        "gpt-5.4"
+      ],
+      "prompt_versions": [
+        "arm4-v3"
+      ],
+      "relative_path": "counterfactual_dev/arm4_v3_gpt54_low.jsonl",
+      "run_ids": [
+        "cf-arm4-v3"
+      ],
+      "sha256": "95ae23e7f4566e9487ce98406e7b79935cb239cfeb871b5b644f420feab4929e",
+      "split": "counterfactual_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 5.237013888888889,
+        "ex": 0.6111111111111112,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 36,
+        "p50_api_latency_ms": 3012.5804585113656,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": 5356.570916257624,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 1,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 1.0,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.1885325,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 71680,
+      "total_input_tokens": 95135,
+      "total_output_tokens": 7465
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm2_prompt_opt"
+      ],
+      "bytes": 157354,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm2-v3"
+      ],
+      "relative_path": "latency_probes/h100_arm2_v3_55.jsonl",
+      "run_ids": [
+        "probe-h100-arm2-v3-55"
+      ],
+      "sha256": "2aad2c30dffacf839d533a3642395e6e450a25c86e23a9f73ae962a977f0aa68",
+      "split": "latency_probes",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 0.9090909090909091,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 4.131040228971196,
+        "ex": 0.6,
+        "gold_empty_count": 0,
+        "latency_scope": "warm local OpenAI-compatible vLLM server (HTTP streaming; excludes external internet RTT)",
+        "n": 55,
+        "p50_api_latency_ms": 407.6735540000129,
+        "p50_ttft_ms": 23.855410500004837,
+        "p95_api_latency_ms": 671.9335175000109,
+        "p95_ttft_ms": 73.11971194998391,
+        "pred_empty_count": 3,
+        "readonly_safe_rate": 0.9090909090909091,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.8363636363636363,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.190027850532675,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.09090909090909091
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 161839,
+      "total_output_tokens": 5026
+    },
+    {
+      "adapter_digests": [
+        "ac7ba320957ce1d342c50fa0fdf1d0a507557b578156cafdb2c45b6837c27385"
+      ],
+      "adapter_paths": [
+        "/adapters/arm3a_matched_v2_seed42/epoch2"
+      ],
+      "arms": [
+        "arm3a_sft_matched"
+      ],
+      "bytes": 156671,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm2-v3"
+      ],
+      "relative_path": "latency_probes/h100_arm3a_e2_55.jsonl",
+      "run_ids": [
+        "probe-h100-arm3a-e2-55"
+      ],
+      "sha256": "2e374afe3818471fb039e816f2a636788feb13f17ea1717a8bb07fbbe04588b6",
+      "split": "latency_probes",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 0.9090909090909091,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 5.527186740484432,
+        "ex": 0.5454545454545454,
+        "gold_empty_count": 0,
+        "latency_scope": "warm local OpenAI-compatible vLLM server (HTTP streaming; excludes external internet RTT)",
+        "n": 55,
+        "p50_api_latency_ms": 492.73721599999476,
+        "p50_ttft_ms": 30.254067999990752,
+        "p95_api_latency_ms": 757.5167187000175,
+        "p95_ttft_ms": 100.50956050001501,
+        "pred_empty_count": 2,
+        "readonly_safe_rate": 0.9090909090909091,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.8,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.24319621658131504,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.09090909090909091
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 161839,
+      "total_output_tokens": 3967
+    },
+    {
+      "adapter_digests": [
+        "9d25f3fde715a7fcd5762643fee9dc54edd33b2db6ea3dcdb0e25bb3264259cb"
+      ],
+      "adapter_paths": [
+        "/adapters/arm3b_compact_v2_seed42/epoch2"
+      ],
+      "arms": [
+        "arm3b_sft_compact"
+      ],
+      "bytes": 147525,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm3b-v1"
+      ],
+      "relative_path": "latency_probes/h100_arm3b_s42_e2_55.jsonl",
+      "run_ids": [
+        "probe-h100-arm3b-s42-e2-55"
+      ],
+      "sha256": "73e4830701e875f3f4f306c53201fc90971b53ed091c4dbe17636e156da478e6",
+      "split": "latency_probes",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 0.8909090909090909,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 4.944264458660935,
+        "ex": 0.5272727272727272,
+        "gold_empty_count": 0,
+        "latency_scope": "warm local OpenAI-compatible vLLM server (HTTP streaming; excludes external internet RTT)",
+        "n": 55,
+        "p50_api_latency_ms": 380.3881199999921,
+        "p50_ttft_ms": 24.584612999973388,
+        "p95_api_latency_ms": 632.8152997999892,
+        "p95_ttft_ms": 90.58366019999653,
+        "pred_empty_count": 2,
+        "readonly_safe_rate": 0.8909090909090909,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.8363636363636363,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.227436165098403,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.10909090909090909
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 113870,
+      "total_output_tokens": 2946
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm1_schema_card"
+      ],
+      "bytes": 137394,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm1-v1"
+      ],
+      "relative_path": "latency_probes/l4_arm1_55.jsonl",
+      "run_ids": [
+        "probe-l4-arm1-55"
+      ],
+      "sha256": "19142100d184834c377afc9fd287b635374c52579d38c38396ff7709bf83acb6",
+      "split": "latency_probes",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 0.8909090909090909,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 1.8802190128911627,
+        "ex": 0.5272727272727272,
+        "gold_empty_count": 0,
+        "latency_scope": "warm local OpenAI-compatible vLLM server (HTTP streaming; excludes external internet RTT)",
+        "n": 55,
+        "p50_api_latency_ms": 1775.2000100000487,
+        "p50_ttft_ms": 80.5323250000356,
+        "p95_api_latency_ms": 2910.5430880999993,
+        "p95_ttft_ms": 521.6178618000176,
+        "pred_empty_count": 2,
+        "readonly_safe_rate": 0.8909090909090909,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.7818181818181819,
+        "sql_timeout_rate": 0.01818181818181818,
+        "timeout_rate": 0.01818181818181818,
+        "total_cost_usd": 0.08084941755432,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.10909090909090909
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 114703,
+      "total_output_tokens": 2912
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm2_prompt_opt"
+      ],
+      "bytes": 157337,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm2-v3"
+      ],
+      "relative_path": "latency_probes/l4_arm2_v3_55.jsonl",
+      "run_ids": [
+        "probe-l4-arm2-v3-55"
+      ],
+      "sha256": "70cb7623c2ea92ca411d7cd76f2f39657b31e8772d0b5192e54c42d2277ca0d3",
+      "split": "latency_probes",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 0.8909090909090909,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 2.0197416725788004,
+        "ex": 0.5818181818181818,
+        "gold_empty_count": 0,
+        "latency_scope": "warm local OpenAI-compatible vLLM server (HTTP streaming; excludes external internet RTT)",
+        "n": 55,
+        "p50_api_latency_ms": 3245.718117000024,
+        "p50_ttft_ms": 83.59993700000246,
+        "p95_api_latency_ms": 5436.0869754000005,
+        "p95_ttft_ms": 561.9218079999642,
+        "pred_empty_count": 3,
+        "readonly_safe_rate": 0.8909090909090909,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.8181818181818182,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.09088837526604601,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.10909090909090909
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 158950,
+      "total_output_tokens": 5056
+    },
+    {
+      "adapter_digests": [
+        "ac7ba320957ce1d342c50fa0fdf1d0a507557b578156cafdb2c45b6837c27385"
+      ],
+      "adapter_paths": [
+        "/adapters/arm3a_matched_v2_seed42/epoch2"
+      ],
+      "arms": [
+        "arm3a_sft_matched"
+      ],
+      "bytes": 156181,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm2-v3"
+      ],
+      "relative_path": "latency_probes/l4_arm3a_e2_55.jsonl",
+      "run_ids": [
+        "probe-l4-arm3a-e2-55"
+      ],
+      "sha256": "83ed85489a516734e8a5035466802c0643899da2bfaf7ac7badc06bdb9a328c6",
+      "split": "latency_probes",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 0.8909090909090909,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 2.422695753234419,
+        "ex": 0.5454545454545454,
+        "gold_empty_count": 0,
+        "latency_scope": "warm local OpenAI-compatible vLLM server (HTTP streaming; excludes external internet RTT)",
+        "n": 55,
+        "p50_api_latency_ms": 3018.6404669999547,
+        "p50_ttft_ms": 98.29396100002441,
+        "p95_api_latency_ms": 4636.318135200007,
+        "p95_ttft_ms": 657.5798554000118,
+        "pred_empty_count": 2,
+        "readonly_safe_rate": 0.8909090909090909,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.7818181818181819,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.10417591738908001,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.10909090909090909
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 158950,
+      "total_output_tokens": 3909
+    },
+    {
+      "adapter_digests": [
+        "9d25f3fde715a7fcd5762643fee9dc54edd33b2db6ea3dcdb0e25bb3264259cb"
+      ],
+      "adapter_paths": [
+        "/adapters/arm3b_compact_v2_seed42/epoch2"
+      ],
+      "arms": [
+        "arm3b_sft_compact"
+      ],
+      "bytes": 148136,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm3b-v1"
+      ],
+      "relative_path": "latency_probes/l4_arm3b_s42_e2_55.jsonl",
+      "run_ids": [
+        "probe-l4-arm3b-s42-e2-55"
+      ],
+      "sha256": "1484a6bfc8011946a3fe8f059aa02595952a4a7f6ea937755e82b04500ff1e34",
+      "split": "latency_probes",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 0.8909090909090909,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 2.2179142060349335,
+        "ex": 0.4909090909090909,
+        "gold_empty_count": 0,
+        "latency_scope": "warm local OpenAI-compatible vLLM server (HTTP streaming; excludes external internet RTT)",
+        "n": 55,
+        "p50_api_latency_ms": 2336.9885260000274,
+        "p50_ttft_ms": 96.47625299999163,
+        "p95_api_latency_ms": 3735.884575899989,
+        "p95_ttft_ms": 591.6838514000223,
+        "pred_empty_count": 2,
+        "readonly_safe_rate": 0.8909090909090909,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.8181818181818182,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.099806139271572,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.10909090909090909
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 113870,
+      "total_output_tokens": 2945
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm0_naive_ddl"
+      ],
+      "bytes": 1091529,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm0-v1"
+      ],
+      "relative_path": "local_dev/arm0_naive_ddl_qwen3_4b.jsonl",
+      "run_ids": [
+        "localdev-arm0-v1"
+      ],
+      "sha256": "7e70b8e99a16b2472d14eced588693c26833f53170df5edeb1047ea1381ca9fc",
+      "split": "local_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 0.9917695473251029,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.31272848617051774,
+        "ex": 0.5288065843621399,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 486,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 46,
+        "readonly_safe_rate": 0.9876543209876543,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.9300411522633745,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.14135327574907403,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 362791,
+      "total_output_tokens": 27458
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm1_schema_card"
+      ],
+      "bytes": 1087350,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm1-v1"
+      ],
+      "relative_path": "local_dev/arm1_schema_card_qwen3_4b.jsonl",
+      "run_ids": [
+        "localdev-arm1-v1"
+      ],
+      "sha256": "a98e815459c582b11fe014b61de66be342b66b5635b5e132469432d2c244ad5e",
+      "split": "local_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 0.9958847736625515,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.2608175558330654,
+        "ex": 0.6172839506172839,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 486,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 27,
+        "readonly_safe_rate": 0.9938271604938271,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.9444444444444444,
+        "sql_timeout_rate": 0.00205761316872428,
+        "timeout_rate": 0.00205761316872428,
+        "total_cost_usd": 0.11971525812737702,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1485506,
+      "total_output_tokens": 26952
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm2_prompt_opt"
+      ],
+      "bytes": 1288922,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm2-v2"
+      ],
+      "relative_path": "local_dev/arm2_prompt_opt_qwen3_4b.jsonl",
+      "run_ids": [
+        "localdev-arm2-v2"
+      ],
+      "sha256": "28f5940a0799c3d3bb2859a7711c4a0114676b1b4cba6d01a34145f1e3ff8cbd",
+      "split": "local_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.3134984370934338,
+        "ex": 0.6090534979423868,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 486,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 27,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.9156378600823045,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.139506804506578,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1881110,
+      "total_output_tokens": 51086
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm2_prompt_opt"
+      ],
+      "bytes": 1296571,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm2-v3"
+      ],
+      "relative_path": "local_dev/arm2_v3_prompt_opt_qwen3_4b.jsonl",
+      "run_ids": [
+        "localdev-arm2-v3"
+      ],
+      "sha256": "e29fcce2e54ecef9976dd0b01f560d6f9cfddded07a392e90aefae2e5cbd49da",
+      "split": "local_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.30900108628767553,
+        "ex": 0.6193415637860082,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 486,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 32,
+        "readonly_safe_rate": 0.9979423868312757,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.9320987654320988,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.139977492088317,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1924364,
+      "total_output_tokens": 49822
+    },
+    {
+      "adapter_digests": [
+        "26861478e825fd987690221d73a861b807334eed54caa874ec5b0d71aaecd26f"
+      ],
+      "adapter_paths": [
+        "/adapters/arm3a_matched_v2_seed42/epoch1"
+      ],
+      "arms": [
+        "arm3a_sft_matched"
+      ],
+      "bytes": 1275668,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm2-v3"
+      ],
+      "relative_path": "local_dev/arm3a_matched_v2_seed42_e1.jsonl",
+      "run_ids": [
+        "arm3a-v2-s42-e1"
+      ],
+      "sha256": "d4df14f957bcdf37551c1b3fba3f1dc96bef55c1e9ded34e4f6de754c2a7a243",
+      "split": "local_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.4036163500321839,
+        "ex": 0.5843621399176955,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 486,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 29,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.9403292181069959,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.18445267196470802,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1924364,
+      "total_output_tokens": 41330
+    },
+    {
+      "adapter_digests": [
+        "ac7ba320957ce1d342c50fa0fdf1d0a507557b578156cafdb2c45b6837c27385"
+      ],
+      "adapter_paths": [
+        "/adapters/arm3a_matched_v2_seed42/epoch2"
+      ],
+      "arms": [
+        "arm3a_sft_matched"
+      ],
+      "bytes": 1269047,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm2-v3"
+      ],
+      "relative_path": "local_dev/arm3a_matched_v2_seed42_e2.jsonl",
+      "run_ids": [
+        "arm3a-v2-s42-e2"
+      ],
+      "sha256": "c06516c3af163ae9c6465f1c646377a535c13575a3130cf35024bb937c8c5f54",
+      "split": "local_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.3560196562752539,
+        "ex": 0.6131687242798354,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 486,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 24,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.9403292181069959,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.16270098291779103,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1924364,
+      "total_output_tokens": 39864
+    },
+    {
+      "adapter_digests": [
+        "999354010ea0b1a3d3299e5825ee8af25643b184b95e27581415121bb973037c"
+      ],
+      "adapter_paths": [
+        "/adapters/arm3b_compact_v2_seed123/epoch1"
+      ],
+      "arms": [
+        "arm3b_sft_compact"
+      ],
+      "bytes": 1198501,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm3b-v1"
+      ],
+      "relative_path": "local_dev/arm3b_compact_v2_seed123_e1.jsonl",
+      "run_ids": [
+        "arm3b-v2-s123-e1"
+      ],
+      "sha256": "83c470d8f2eeac202d2c6010e7a2d34ec19d31d4f689f2b25662248015311057",
+      "split": "local_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 0.9979423868312757,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.5645094524203833,
+        "ex": 0.5349794238683128,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 486,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 20,
+        "readonly_safe_rate": 0.9979423868312757,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.8374485596707819,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.22975534713509602,
+        "truncation_rate": 0.00205761316872428,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1477244,
+      "total_output_tokens": 32539
+    },
+    {
+      "adapter_digests": [
+        "2b60c84b09c22b5dcfefbb8e13dd123d4a6e28ffd1a79e7747bafbbff3bcc644"
+      ],
+      "adapter_paths": [
+        "/adapters/arm3b_compact_v2_seed123/epoch2"
+      ],
+      "arms": [
+        "arm3b_sft_compact"
+      ],
+      "bytes": 1189614,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm3b-v1"
+      ],
+      "relative_path": "local_dev/arm3b_compact_v2_seed123_e2.jsonl",
+      "run_ids": [
+        "arm3b-v2-s123-e2"
+      ],
+      "sha256": "93860663c093ff8b515bd8edcd25e004d33b67e96cb27136860dad4f9f0ba5ea",
+      "split": "local_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.3938406092726488,
+        "ex": 0.5473251028806584,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 486,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 26,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.8786008230452675,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.16816994015942102,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1477244,
+      "total_output_tokens": 30908
+    },
+    {
+      "adapter_digests": [
+        "4d07bdf246ef3bb2f5afb1fcdcd6b4661fa59d9bc8b79f33a99720c0b226dc26"
+      ],
+      "adapter_paths": [
+        "/adapters/arm3b_compact_v2_seed42/epoch1"
+      ],
+      "arms": [
+        "arm3b_sft_compact"
+      ],
+      "bytes": 1182605,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm3b-v1"
+      ],
+      "relative_path": "local_dev/arm3b_compact_v2_seed42_e1.jsonl",
+      "run_ids": [
+        "arm3b-v2-s42-e1"
+      ],
+      "sha256": "d260ba193ecdd6dcb6f882d66fe5d8f4862f008c414a4b53ff207f9b02422732",
+      "split": "local_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.6649611083168688,
+        "ex": 0.5432098765432098,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 486,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 21,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.831275720164609,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.26864428776001503,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1477244,
+      "total_output_tokens": 30073
+    },
+    {
+      "adapter_digests": [
+        "9d25f3fde715a7fcd5762643fee9dc54edd33b2db6ea3dcdb0e25bb3264259cb"
+      ],
+      "adapter_paths": [
+        "/adapters/arm3b_compact_v2_seed42/epoch2"
+      ],
+      "arms": [
+        "arm3b_sft_compact"
+      ],
+      "bytes": 1184968,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm3b-v1"
+      ],
+      "relative_path": "local_dev/arm3b_compact_v2_seed42_e2.jsonl",
+      "run_ids": [
+        "arm3b-v2-s42-e2"
+      ],
+      "sha256": "ecd8c375bd6538a2a95bf29feb5983f768322365f0da92823ee456a87fdacdbf",
+      "split": "local_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.5359170185087875,
+        "ex": 0.551440329218107,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 486,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 25,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.8518518518518519,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.22186964566263803,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1477244,
+      "total_output_tokens": 30495
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm4_frontier"
+      ],
+      "bytes": 1322802,
+      "model_ids": [
+        "gpt-5.4"
+      ],
+      "prompt_versions": [
+        "arm4-v2"
+      ],
+      "relative_path": "local_dev/arm4_frontier_gpt54_low.jsonl",
+      "run_ids": [
+        "localdev-arm4-v2"
+      ],
+      "sha256": "fe7f9c0ca48dd27a3a7e4daa733a6ed845a621a387f86de52eb3597ffb8eaa0e",
+      "split": "local_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 5.319309670781893,
+        "ex": 0.6440329218106996,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 486,
+        "p50_api_latency_ms": 2762.6517709868494,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": 4651.766688009957,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 20,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 1.0,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 2.5851845,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 898048,
+      "total_input_tokens": 1274303,
+      "total_output_tokens": 94669
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm4_frontier"
+      ],
+      "bytes": 1327430,
+      "model_ids": [
+        "gpt-5.4"
+      ],
+      "prompt_versions": [
+        "arm2-v3"
+      ],
+      "relative_path": "local_dev/arm4_matched_arm2v3_gpt54_low.jsonl",
+      "run_ids": [
+        "openai-arm4-matched-arm2v3"
+      ],
+      "sha256": "a0b114196cd0ef65f52e5811a637c14014efe88050e00b4de656ab36bbcc1c11",
+      "split": "local_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 5.733850206611569,
+        "ex": 0.6934156378600823,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 486,
+        "p50_api_latency_ms": 3407.0144580036867,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": 7023.516645509517,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 20,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.9958847736625515,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 2.7751835,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 1328384,
+      "total_input_tokens": 1674281,
+      "total_output_tokens": 105223
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm4_frontier"
+      ],
+      "bytes": 1319120,
+      "model_ids": [
+        "gpt-5.4"
+      ],
+      "prompt_versions": [
+        "arm4-v3"
+      ],
+      "relative_path": "local_dev/arm4_v3_frontier_gpt54_low.jsonl",
+      "run_ids": [
+        "localdev-arm4-v3"
+      ],
+      "sha256": "e5fd7cc7e2160289b3da9d8ef1740c7841a13aaba0843c8f451f6d606145db20",
+      "split": "local_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 5.567951646090535,
+        "ex": 0.7037037037037037,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 486,
+        "p50_api_latency_ms": 2739.8318124905927,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": 4706.861197737453,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 18,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 1.0,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 2.7060245,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 868608,
+      "total_input_tokens": 1304435,
+      "total_output_tokens": 93287
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm4_frontier"
+      ],
+      "bytes": 1213316,
+      "model_ids": [
+        "gpt-5.6-sol"
+      ],
+      "prompt_versions": [
+        "arm4-v3"
+      ],
+      "relative_path": "local_dev/arm4_v3_frontier_gpt56_sol_medium.jsonl",
+      "run_ids": [
+        "arm4-v3-gpt56-sol-med"
+      ],
+      "sha256": "d2360a0ba7c382a33aeec629c7c2346101ab001891334b1d92a8f650136fa7ba",
+      "split": "local_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 14.290772839506173,
+        "ex": 0.6954732510288066,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 486,
+        "p50_api_latency_ms": 2207.248583508772,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": 4170.655666508537,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 18,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 1.0,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 6.9453156,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 11779,
+      "total_input_tokens": 1304435,
+      "total_output_tokens": 88499
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm4_frontier"
+      ],
+      "bytes": 1213986,
+      "model_ids": [
+        "gpt-6.1-sol"
+      ],
+      "prompt_versions": [
+        "arm4-v3"
+      ],
+      "relative_path": "local_dev/arm4_v3_frontier_gpt61_sol_medium.jsonl",
+      "run_ids": [
+        "arm4-v3-gpt61-sol-med"
+      ],
+      "sha256": "62d5cdca9d850b01820ba0891af5cda808bc4ef7ecabe367e14ed8a8cef625e6",
+      "split": "local_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 6.585557644628099,
+        "ex": 0.7037037037037037,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 486,
+        "p50_api_latency_ms": 2744.2655415070476,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": 5043.43859324581,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 17,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.9958847736625515,
+        "sql_timeout_rate": 0.00411522633744856,
+        "timeout_rate": 0.00411522633744856,
+        "total_cost_usd": 3.1874099,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 11779,
+      "total_input_tokens": 1304435,
+      "total_output_tokens": 60092
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "baseline0"
+      ],
+      "bytes": 700722,
+      "model_ids": [
+        "tfidf"
+      ],
+      "prompt_versions": [
+        "tfidf-v1"
+      ],
+      "relative_path": "local_dev/baseline0_tfidf.jsonl",
+      "run_ids": [
+        "tfidf-v1"
+      ],
+      "sha256": "235e15e28394a9ac1b7b44e188d87d166f6b725c2a4624528e7e1ff04eba425a",
+      "split": "local_dev",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": null,
+        "ex": 0.0,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 486,
+        "p50_api_latency_ms": 1.0413545096525922,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": 1.1757712418329902,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 0,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.0,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.0,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 0,
+      "total_output_tokens": 0
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm1_schema_card"
+      ],
+      "bytes": 1286732,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm1-v1"
+      ],
+      "relative_path": "sealed_minidev/arm1_schema_card_qwen3_4b.jsonl",
+      "run_ids": [
+        "smd-arm1-v1"
+      ],
+      "sha256": "779ba6c0101473d4f0cdd6f7cc87e897dfd33c1a72a5a19d0ad9e229bd6f8930",
+      "split": "sealed_minidev",
+      "summary": {
+        "both_empty_matches": 2,
+        "contract_valid_rate": 0.99,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.3280151071106872,
+        "ex": 0.084,
+        "gold_empty_count": 3,
+        "latency_scope": null,
+        "n": 500,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 36,
+        "readonly_safe_rate": 0.976,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.846,
+        "sql_timeout_rate": 0.006,
+        "timeout_rate": 0.006,
+        "total_cost_usd": 0.13842237520071002,
+        "truncation_rate": 0.004,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1433095,
+      "total_output_tokens": 49392
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm2_prompt_opt"
+      ],
+      "bytes": 1594037,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm2-v3"
+      ],
+      "relative_path": "sealed_minidev/arm2_v3_prompt_opt_qwen3_4b.jsonl",
+      "run_ids": [
+        "smd-arm2-v3"
+      ],
+      "sha256": "1dd476428879d3cab42625f54bd86f3ed03301f1b498831a0760e241bc73bcc4",
+      "split": "sealed_minidev",
+      "summary": {
+        "both_empty_matches": 1,
+        "contract_valid_rate": 0.996,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.34362093191423604,
+        "ex": 0.076,
+        "gold_empty_count": 3,
+        "latency_scope": null,
+        "n": 500,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 29,
+        "readonly_safe_rate": 0.994,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.788,
+        "sql_timeout_rate": 0.004,
+        "timeout_rate": 0.004,
+        "total_cost_usd": 0.135386647174209,
+        "truncation_rate": 0.004,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1884595,
+      "total_output_tokens": 82737
+    },
+    {
+      "adapter_digests": [
+        "ac7ba320957ce1d342c50fa0fdf1d0a507557b578156cafdb2c45b6837c27385"
+      ],
+      "adapter_paths": [
+        "/adapters/arm3a_matched_v2_seed42/epoch2"
+      ],
+      "arms": [
+        "arm3a_sft_matched"
+      ],
+      "bytes": 1565020,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm2-v3"
+      ],
+      "relative_path": "sealed_minidev/arm3a_matched_v2_seed42_e2.jsonl",
+      "run_ids": [
+        "smd-arm3a-v2-s42-e2"
+      ],
+      "sha256": "8333021a78aa1f2bd73b017a0e9b1b7de7f0aa3a4d9298d0ac2c2682f80185ff",
+      "split": "sealed_minidev",
+      "summary": {
+        "both_empty_matches": 2,
+        "contract_valid_rate": 0.972,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.3887732618686779,
+        "ex": 0.052,
+        "gold_empty_count": 3,
+        "latency_scope": null,
+        "n": 500,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 36,
+        "readonly_safe_rate": 0.972,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.838,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.16289599672297603,
+        "truncation_rate": 0.028,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1884595,
+      "total_output_tokens": 83973
+    },
+    {
+      "adapter_digests": [
+        "9d25f3fde715a7fcd5762643fee9dc54edd33b2db6ea3dcdb0e25bb3264259cb"
+      ],
+      "adapter_paths": [
+        "/adapters/arm3b_compact_v2_seed42/epoch2"
+      ],
+      "arms": [
+        "arm3b_sft_compact"
+      ],
+      "bytes": 1408830,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm3b-v1"
+      ],
+      "relative_path": "sealed_minidev/arm3b_compact_v2_seed42_e2.jsonl",
+      "run_ids": [
+        "smd-arm3b-v2-s42-e2"
+      ],
+      "sha256": "f77159689b01d32026cb5c2e2a159a58e105e963dfe5ba9c156c788cb7731c99",
+      "split": "sealed_minidev",
+      "summary": {
+        "both_empty_matches": 3,
+        "contract_valid_rate": 0.984,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.47365949018715714,
+        "ex": 0.064,
+        "gold_empty_count": 3,
+        "latency_scope": null,
+        "n": 500,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 39,
+        "readonly_safe_rate": 0.984,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.84,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.198936985878606,
+        "truncation_rate": 0.016,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1424595,
+      "total_output_tokens": 62124
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm4_frontier"
+      ],
+      "bytes": 1601342,
+      "model_ids": [
+        "gpt-6.1-sol"
+      ],
+      "prompt_versions": [
+        "arm4-v3"
+      ],
+      "relative_path": "sealed_minidev/arm4_v3_frontier_gpt61_sol_medium.jsonl",
+      "run_ids": [
+        "smd-arm4-v3-gpt61-sol-med"
+      ],
+      "sha256": "bea7431a41bd7b25d02bacc31decf81edd8242e8d16b911d9ca0580c3786e25c",
+      "split": "sealed_minidev",
+      "summary": {
+        "both_empty_matches": 2,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 8.485622080679406,
+        "ex": 0.816,
+        "gold_empty_count": 3,
+        "latency_scope": null,
+        "n": 500,
+        "p50_api_latency_ms": 4759.778854000615,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": 9491.357732693723,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 4,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.942,
+        "sql_timeout_rate": 0.058,
+        "timeout_rate": 0.058,
+        "total_cost_usd": 3.996728,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1340034,
+      "total_output_tokens": 131666
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm0_naive_ddl"
+      ],
+      "bytes": 3262592,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm0-v1"
+      ],
+      "relative_path": "sealed_test/arm0_naive_ddl_qwen3_4b.jsonl",
+      "run_ids": [
+        "st-arm0-v1"
+      ],
+      "sha256": "a198369f76bed7598a50eb24ca875d7cdfc0eb15b3d53124f3339ca9247e5bc1",
+      "split": "sealed_test",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 0.9954367666232073,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.08763260038144295,
+        "ex": 0.49674054758800523,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 1534,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 152,
+        "readonly_safe_rate": 0.9934810951760105,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.909387222946545,
+        "sql_timeout_rate": 0.001303780964797914,
+        "timeout_rate": 0.001303780964797914,
+        "total_cost_usd": 0.12207221233135003,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1415032,
+      "total_output_tokens": 76300
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm1_schema_card"
+      ],
+      "bytes": 3279859,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm1-v1"
+      ],
+      "relative_path": "sealed_test/arm1_schema_card_qwen3_4b.jsonl",
+      "run_ids": [
+        "st-arm1-v1"
+      ],
+      "sha256": "37ccb97464a7019927ebcc7914fff3c002d2dee6729de32073821dd6387d64d5",
+      "split": "sealed_test",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 0.9915254237288136,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.11085016083036224,
+        "ex": 0.5391134289439374,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 1534,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 92,
+        "readonly_safe_rate": 0.9889178617992177,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.9191655801825294,
+        "sql_timeout_rate": 0.003259452411994785,
+        "timeout_rate": 0.003259452411994785,
+        "total_cost_usd": 0.15607702644915003,
+        "truncation_rate": 0.000651890482398957,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 4391767,
+      "total_output_tokens": 78156
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm2_prompt_opt"
+      ],
+      "bytes": 3899269,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm2-v3"
+      ],
+      "relative_path": "sealed_test/arm2_v3_prompt_opt_qwen3_4b.jsonl",
+      "run_ids": [
+        "st-arm2-v3"
+      ],
+      "sha256": "8a0c2234eadbab31b2149766c61523c0882d2d2f61a716f3dd8f742ee26d2e32",
+      "split": "sealed_test",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 0.9973924380704041,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.1171775149414443,
+        "ex": 0.5691003911342895,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 1534,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 78,
+        "readonly_safe_rate": 0.9934810951760105,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.9256844850065189,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.166157716186968,
+        "truncation_rate": 0.000651890482398957,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 5776969,
+      "total_output_tokens": 150333
+    },
+    {
+      "adapter_digests": [
+        "ac7ba320957ce1d342c50fa0fdf1d0a507557b578156cafdb2c45b6837c27385"
+      ],
+      "adapter_paths": [
+        "/adapters/arm3a_matched_v2_seed42/epoch2"
+      ],
+      "arms": [
+        "arm3a_sft_matched"
+      ],
+      "bytes": 3840174,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm2-v3"
+      ],
+      "relative_path": "sealed_test/arm3a_matched_v2_seed42_e2.jsonl",
+      "run_ids": [
+        "st-arm3a-v2-s42-e2"
+      ],
+      "sha256": "7f1107cb6f5b116d95a9945ecb0dc5ce800fc1b31b4064feb4669c0a37555ac0",
+      "split": "sealed_test",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.12962829836450376,
+        "ex": 0.6088657105606258,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 1534,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 75,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.9524119947848761,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.189127687313811,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 5776969,
+      "total_output_tokens": 110548
+    },
+    {
+      "adapter_digests": [
+        "2b60c84b09c22b5dcfefbb8e13dd123d4a6e28ffd1a79e7747bafbbff3bcc644"
+      ],
+      "adapter_paths": [
+        "/adapters/arm3b_compact_v2_seed123/epoch2"
+      ],
+      "arms": [
+        "arm3b_sft_compact"
+      ],
+      "bytes": 3630497,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm3b-v1"
+      ],
+      "relative_path": "sealed_test/arm3b_compact_v2_seed123_e2.jsonl",
+      "run_ids": [
+        "st-arm3b-v2-s123-e2"
+      ],
+      "sha256": "7e5429318091bb283d8847c40e988eb0b8ae38f987663ebf8751c39c77c5bcbb",
+      "split": "sealed_test",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 0.9960886571056062,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.13153494202386828,
+        "ex": 0.5749674054758801,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 1534,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 77,
+        "readonly_safe_rate": 0.9960886571056062,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.9217731421121251,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.185727338137702,
+        "truncation_rate": 0.000651890482398957,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 4365689,
+      "total_output_tokens": 86528
+    },
+    {
+      "adapter_digests": [
+        "9d25f3fde715a7fcd5762643fee9dc54edd33b2db6ea3dcdb0e25bb3264259cb"
+      ],
+      "adapter_paths": [
+        "/adapters/arm3b_compact_v2_seed42/epoch2"
+      ],
+      "arms": [
+        "arm3b_sft_compact"
+      ],
+      "bytes": 3615423,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm3b-v1"
+      ],
+      "relative_path": "sealed_test/arm3b_compact_v2_seed42_e2.jsonl",
+      "run_ids": [
+        "st-arm3b-v2-s42-e2"
+      ],
+      "sha256": "91d2af8e19dc830898ee8c6788bbab05349f50ded2b8236ca368a234a99b4183",
+      "split": "sealed_test",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 0.9986962190352021,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 0.13335891941784472,
+        "ex": 0.5860495436766623,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 1534,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 67,
+        "readonly_safe_rate": 0.9986962190352021,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.9374185136897001,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.19150340828402504,
+        "truncation_rate": 0.001303780964797914,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 4365689,
+      "total_output_tokens": 87958
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm4_frontier"
+      ],
+      "bytes": 3562595,
+      "model_ids": [
+        "gpt-6.1-sol"
+      ],
+      "prompt_versions": [
+        "arm4-v3"
+      ],
+      "relative_path": "sealed_test/arm4_v3_frontier_gpt61_sol_medium.jsonl",
+      "run_ids": [
+        "st-arm4-v3-gpt61-sol-med"
+      ],
+      "sha256": "54a486c7184d8c35d2fd174bfedab7d81ee494d12871f35a14cadd408da3f30e",
+      "split": "sealed_test",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 6.794571235651587,
+        "ex": 0.6649282920469362,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 1534,
+        "p50_api_latency_ms": 2721.6456460009795,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": 5269.733487500343,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 33,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.9667535853976532,
+        "sql_timeout_rate": 0.033246414602346806,
+        "timeout_rate": 0.033246414602346806,
+        "total_cost_usd": 10.06276,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 4111210,
+      "total_output_tokens": 184034
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "baseline0"
+      ],
+      "bytes": 2239475,
+      "model_ids": [
+        "tfidf"
+      ],
+      "prompt_versions": [
+        "tfidf-v1"
+      ],
+      "relative_path": "sealed_test/baseline0_tfidf.jsonl",
+      "run_ids": [
+        "tfidf-v1"
+      ],
+      "sha256": "8939c5529d9d6f4e3e71212d26e95bb74513959184082f7024e7ebee93a8a358",
+      "split": "sealed_test",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": null,
+        "ex": 0.0,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 1534,
+        "p50_api_latency_ms": 1.7035835044225678,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": 2.562916981696616,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 0,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.0,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.0,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 0,
+      "total_output_tokens": 0
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm2_prompt_opt"
+      ],
+      "bytes": 50302,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm2-v1"
+      ],
+      "relative_path": "smoke20/arm2_qwen3_4b.jsonl",
+      "run_ids": [
+        "smoke20-arm2-v1"
+      ],
+      "sha256": "ebe0bc21ea7c21fe35d2d258ffedd2000fdadb3004300ee4a8ba372f06c4d66a",
+      "split": "smoke20",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 14.118651522894686,
+        "ex": 0.6,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 20,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 1,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.95,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.26825437893499904,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 66957,
+      "total_output_tokens": 1913
+    },
+    {
+      "adapter_digests": [],
+      "adapter_paths": [],
+      "arms": [
+        "arm4_frontier"
+      ],
+      "bytes": 58353,
+      "model_ids": [
+        "gpt-5.4"
+      ],
+      "prompt_versions": [
+        "arm4-v1"
+      ],
+      "relative_path": "smoke20/arm4_gpt54_low.jsonl",
+      "run_ids": [
+        "smoke20-arm4-v1"
+      ],
+      "sha256": "308f526ce2f83e68ef215c1aa960d30dfeb0e1dce1df7571470a4469464c77d1",
+      "split": "smoke20",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 5.8427750000000005,
+        "ex": 0.55,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 20,
+        "p50_api_latency_ms": 3965.5030210124096,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": 5378.093504808204,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 0,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 1.0,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.1168555,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 28672,
+      "total_input_tokens": 44761,
+      "total_output_tokens": 4631
+    },
+    {
+      "adapter_digests": [
+        "2c04d8ca609049eebc2ed31fb920ec774aa2d2a1afd22a736c14a713d047a5f4"
+      ],
+      "adapter_paths": [
+        "/adapters/smoke100_arm3b_seed42/epoch1"
+      ],
+      "arms": [
+        "arm3b_sft_compact"
+      ],
+      "bytes": 22507,
+      "model_ids": [
+        "Qwen/Qwen3-4B-Instruct-2507"
+      ],
+      "prompt_versions": [
+        "arm3b-v1"
+      ],
+      "relative_path": "smoke_lora10/arm3b_smoke100_epoch1.jsonl",
+      "run_ids": [
+        "smoke100-arm3b-e1-vllm-check"
+      ],
+      "sha256": "a7be9587a208a5619e2e876114e4f30567e6f493ccb05021eaf008d4939a223c",
+      "split": "smoke_lora10",
+      "summary": {
+        "both_empty_matches": 0,
+        "contract_valid_rate": 1.0,
+        "cost_known_rate": 1.0,
+        "cost_per_1k_valid_usd": 25.26944154433875,
+        "ex": 0.4,
+        "gold_empty_count": 0,
+        "latency_scope": null,
+        "n": 10,
+        "p50_api_latency_ms": null,
+        "p50_ttft_ms": null,
+        "p95_api_latency_ms": null,
+        "p95_ttft_ms": null,
+        "pred_empty_count": 0,
+        "readonly_safe_rate": 1.0,
+        "retry_rate": 0.0,
+        "sql_executable_rate": 0.8,
+        "sql_timeout_rate": 0.0,
+        "timeout_rate": 0.0,
+        "total_cost_usd": 0.20215553235471,
+        "truncation_rate": 0.0,
+        "unknown_retry_cost_count": 0,
+        "unrecovered_api_error_rate": 0.0
+      },
+      "total_cached_tokens": 0,
+      "total_input_tokens": 25794,
+      "total_output_tokens": 387
+    }
+  ],
+  "schema_version": "bird-ledger-manifest-v1",
+  "splits": {
+    "counterfactual_dev": 5,
+    "latency_probes": 7,
+    "local_dev": 16,
+    "sealed_minidev": 5,
+    "sealed_test": 8,
+    "smoke20": 2,
+    "smoke_lora10": 1
+  },
+  "total_ledgers": 44
+}

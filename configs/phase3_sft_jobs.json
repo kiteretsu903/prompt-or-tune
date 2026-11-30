@@ -1,0 +1,32 @@
+[
+  {
+    "run_name": "arm3a_matched_v2_seed42",
+    "arm": "arm3a_sft_matched",
+    "seed": 42,
+    "epochs": 2,
+    "micro_batch_size": 1,
+    "grad_accum_steps": 32,
+    "gradient_checkpointing": true,
+    "exclude_db_ids": ["works_cycles"]
+  },
+  {
+    "run_name": "arm3b_compact_v2_seed42",
+    "arm": "arm3b_sft_compact",
+    "seed": 42,
+    "epochs": 2,
+    "micro_batch_size": 1,
+    "grad_accum_steps": 32,
+    "gradient_checkpointing": false,
+    "exclude_db_ids": ["works_cycles"]
+  },
+  {
+    "run_name": "arm3b_compact_v2_seed123",
+    "arm": "arm3b_sft_compact",
+    "seed": 123,
+    "epochs": 2,
+    "micro_batch_size": 1,
+    "grad_accum_steps": 32,
+    "gradient_checkpointing": false,
+    "exclude_db_ids": ["works_cycles"]
+  }
+]

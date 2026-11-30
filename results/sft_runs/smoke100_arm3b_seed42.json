@@ -1,0 +1,82 @@
+{
+  "status": "completed",
+  "run_name": "smoke100_arm3b_seed42",
+  "arm": "arm3b_sft_compact",
+  "seed": 42,
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "lora_r": 32,
+  "lora_alpha": 64,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "epochs": [
+    {
+      "epoch": 1,
+      "adapter_path": "/adapters/smoke100_arm3b_seed42/epoch1",
+      "adapter_digest": "2c04d8ca609049eebc2ed31fb920ec774aa2d2a1afd22a736c14a713d047a5f4",
+      "train_loss_mean": 0.7778760614668344,
+      "train_loss_last_20": 0.7778760614668344,
+      "optimizer_steps": 4
+    }
+  ],
+  "optimizer_steps": 4,
+  "step_losses": [
+    1.1701159613925287,
+    1.1523804731789833,
+    0.4756611930100826,
+    0.3133466182857431
+  ],
+  "effective_batch_size": 32,
+  "data_stats": {
+    "total_input_rows": 6115,
+    "excluded_few_shot_count": 4,
+    "excluded_few_shot_ids": [
+      "bird_train_00027",
+      "bird_train_00086",
+      "bird_train_00289",
+      "bird_train_01012"
+    ],
+    "excluded_db_count": 383,
+    "retained_count": 100,
+    "unique_db_count": 46
+  },
+  "token_stats": {
+    "total_examples": 100,
+    "kept_examples": 100,
+    "dropped_over_max_len": 0,
+    "dropped_by_db": {},
+    "token_p50": 2102.0,
+    "token_p95": 4130.85,
+    "token_max": 6264,
+    "prompt_tokens_mean": 2040.44,
+    "completion_tokens_mean": 54.88
+  },
+  "config": {
+    "epochs": 1,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.05,
+    "warmup_steps": 1,
+    "lr_scheduler": "cosine",
+    "micro_batch_size": 2,
+    "grad_accum_steps": 16,
+    "max_grad_norm": 1.0,
+    "max_seq_length": 8192,
+    "max_examples": 100,
+    "exclude_db_ids": [
+      "works_cycles"
+    ],
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa"
+  },
+  "persisted_gpu_wall_s": 77.78276545599999,
+  "gpu_wall_s": 80.307296691,
+  "estimated_gpu_cost_usd": 0.08809710447002701
+}
