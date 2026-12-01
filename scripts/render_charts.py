@@ -66,17 +66,21 @@ def compute_symmetrical_tco(
     for price, suffix in ((0, "organic logs"), (5, "SME"), (15, "SME")):
         amortized = (sft_gpu_cost_usd + price * kept_examples) / amort_months
         tco[f"SFT Arm 5 (${price}/ex {suffix})"] = [amortized + cost for cost in sft_serving]
-    savings_per_request = (
+    amort5 = (sft_gpu_cost_usd + 5 * kept_examples) / amort_months
+    sl_savings = (
         a4_unit_cost_usd - (h100_arm3a_sl_per_1k + arm3a_escalated_frontier_per_1k)
     ) / 1000.0
+    ded_savings = (a4_unit_cost_usd - arm3a_escalated_frontier_per_1k) / 1000.0
+    candidates = []
+    if sl_savings > 0:
+        candidates.append(amort5 / sl_savings)
+    if ded_savings > 0:
+        candidates.append((amort5 + dedicated_h100_mo) / ded_savings)
     return {
         "tco": tco,
         "tco_meta": {
             "volumes": volumes,
-            "be_5_vs_a4_req_mo": (
-                (sft_gpu_cost_usd + 5 * kept_examples) / amort_months / savings_per_request
-                if savings_per_request > 0 else math.inf
-            ),
+            "be_5_vs_a4_req_mo": min(candidates) if candidates else math.inf,
         },
     }
 
@@ -346,7 +350,13 @@ def _routing(plt, data):
     be_5_vs_a4 = data["tco_meta"]["be_5_vs_a4_req_mo"]
     sft_5_at_1m = data["tco"]["SFT Arm 5 ($5/ex SME)"][volumes.index(1_000_000)]
     sft_0_at_10m = data["tco"]["SFT Arm 5 ($0/ex organic logs)"][volumes.index(10_000_000)]
-    _callout(right, f"$5/ex SFT beats pure Frontier\nabove ~{round(be_5_vs_a4 / 1000)}k requests/mo",
+    if math.isfinite(be_5_vs_a4):
+        break_even_text = (
+            f"$5/ex SFT beats pure Frontier\nabove ~{round(be_5_vs_a4 / 1000)}k requests/mo"
+        )
+    else:
+        break_even_text = "$5/ex SFT never beats\npure Frontier"
+    _callout(right, break_even_text,
              (1_000_000, sft_5_at_1m),
              (17000, 55000), INDIGO)
     _callout(right, f"10M: organic SFT ${sft_0_at_10m:,.0f}\nwith dedicated H100",

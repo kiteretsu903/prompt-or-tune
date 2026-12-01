@@ -182,6 +182,15 @@ def test_tco_recomputes_training_amortization_from_selected_archive(archive_root
     assert updated["tco_meta"]["be_5_vs_a4_req_mo"] > original["tco_meta"]["be_5_vs_a4_req_mo"]
 
 
+def test_tco_break_even_uses_earlier_dedicated_crossover(archive_root):
+    path = archive_root / "results/sft_runs/arm3a_matched_v2_seed42.json"
+    sft = json.loads(path.read_text())
+    sft["token_stats"]["kept_examples"] *= 10
+    path.write_text(json.dumps(sft))
+    data = chart_api()["load_chart_data"](archive_root)
+    assert data["tco_meta"]["be_5_vs_a4_req_mo"] == pytest.approx(8_392_665, abs=1)
+
+
 @pytest.fixture
 def figure_renderer(monkeypatch, tmp_path):
     pytest.importorskip("matplotlib")
@@ -258,11 +267,31 @@ def test_routing_uses_dynamic_tco_points_and_callouts(chart_figures):
                for text in chart_figures["routing_and_tco.png"].texts)
 
 
-def test_chart_text_has_no_collisions_or_clipping(chart_figures):
+def test_routing_renders_no_break_even_when_frontier_cost_is_zero(archive_root, figure_renderer):
+    path = archive_root / "results/ledger_manifest.json"
+    manifest = json.loads(path.read_text())
+    entry = next(e for e in manifest["ledgers"]
+                 if e["split"] == "sealed_test" and e["arms"] == ["arm4_frontier"])
+    entry["summary"]["total_cost_usd"] = 0
+    path.write_text(json.dumps(manifest))
+    figures = figure_renderer(archive_root)
+    right = figures["routing_and_tco.png"].axes[1]
+    assert "$5/ex SFT never beats\npure Frontier" in [text.get_text() for text in right.texts]
+
+
+@pytest.mark.parametrize("reset_canvas", [False, True])
+def test_chart_text_has_no_collisions_or_clipping(chart_figures, reset_canvas):
+    from matplotlib.backend_bases import FigureCanvasBase
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.text import Text
 
     for name, fig in chart_figures.items():
+        if reset_canvas:
+            # Reproduce canvas detachment after closing figures on Linux.
+            FigureCanvasBase(fig)
+            assert type(fig.canvas) is FigureCanvasBase
         fig.set_dpi(220)
+        FigureCanvasAgg(fig)
         fig.canvas.draw()
         renderer = fig.canvas.get_renderer()
         # Matplotlib keeps Text objects for ticks outside the view without drawing them.
