@@ -13,54 +13,56 @@
 |---|---|---|
 | **Frontier `Arm 4` (`gpt-6.1-sol medium`, realized)** | **`$6.560 / 1k` req** | `runs/sealed_test/arm4_v3_frontier_gpt61_sol_medium.jsonl` (`$10.063 / 1,534`; `2,680` in / `120` out @ `$2 / $10` per 1M, `0%` auto-cache hit) |
 | **Frontier `Arm 4` (67% prompt-cache sensitivity)** | `$3.148 / 1k` req | Sensitivity assuming explicit `prompt_cache_key` matches `gpt-5.4`'s `67%` cache hit (`$0.10/1M` cached input) |
-| **Modal `H100` Serverless Online (conc = 1, conservative)** | `Arm 2`: `$0.465/1k` · `Arm 3a`: `$0.549/1k` · `Arm 3b`: `$0.425/1k` | Measured warm HTTP streaming E2E (`424 / 501 / 387 ms`) × `$0.001097/s` (zero continuous-batching credit; offline H100 batch lower bound is `$0.11–$0.12/1k`) |
-| **Dedicated `1× H100` (24/7, 730 hr/mo)** | **`$2,883 / mo`** | `$0.001097/s × 3600 × 730`; sustains `10M+ req/mo` at `~500 ms` p50 under moderate continuous batching (`~4 req/s` average, `~20 req/s` peak) |
-| **Dedicated `1× L4` (24/7, 730 hr/mo)** | **`$583 / mo`** | `$0.000222/s × 3600 × 730`; `2.4s–3.1s` p50; scaled to `4× L4` (`$2,334/mo`) at `10M req/mo` |
-| **`Arm 5` Escalation Rate (`sealed_test`, `exec_fail_or_empty`)** | `Arm 2 v3`: **`12.52%`** · `Arm 3a e2`: **`9.65%`** | Measured on `1,534` unseen `sealed_test` items (`192` and `148` escalations respectively) |
-| **Measured H100 LoRA SFT GPU Cost** | `Arm 3a`: **`$5.82`** · `Arm 3b`: **`$2.91`** | Actual Modal `H100` 2-epoch training bill (`runs/sft_runs/*v2*.json`); amortized over a **6-month schema-drift retraining cycle** (`$0.97/mo` / `$0.49/mo`) |
-| **SME Data-Prep & Verification Scenarios (`5,572` rows)** | `$0/ex` (`$0`) · `$5/ex` (`$27,860`) · `$15/ex` (`$83,580`) | Amortized over 6 months: `$0/mo`, `$4,644/mo`, `$13,931/mo` |
+| **Modal `H100` Serverless Online (conc = 1, expected mean)** | `Arm 2`: **`$0.498/1k`** · `Arm 3a`: **`$0.600/1k`** · `Arm 3b`: **`$0.454/1k`** | Measured completed warm HTTP streaming **mean** E2E (`454 / 547 / 414 ms`) × `$3.95 / 3,600` (zero continuous-batching credit; offline H100 batch lower bound is `$0.11–$0.12/1k`). Mean exceeds p50 (`424 / 500 / 387 ms`) because output latency is right-skewed. |
+| **Modal `L4` Serverless Online (conc = 1, expected mean)** | `Arm 2`: `$0.825/1k` · `Arm 3a`: `$0.744/1k` · `Arm 3b`: `$0.555/1k` | Measured completed warm HTTP streaming **mean** E2E (`3,713 / 3,350 / 2,497 ms`) × `$0.80 / 3,600` on `300 GB/s` GDDR6; `H100` (`3.35 TB/s` HBM3) is **18%–40% cheaper** in mean serverless compute despite a 4.9x higher hourly rate. |
+| **Dedicated `1× H100` (24/7, 730 hr/mo, symmetrical)** | **`$2,883.50 / mo`** | `$3.95/hr × 730 hr`; applied **symmetrically** to both Zero-SFT `Arm 5` and SFT `Arm 5` under the architectural assumption that 1× H100 sustains `10M req/mo` via vLLM continuous batching (`~3.8 req/s` average; not load-tested at peak concurrency). |
+| **Dedicated `1× L4` (24/7, 730 hr/mo)** | **`$584 / mo`** | `$0.80/hr × 730 hr`; `2.4s–3.1s` p50; scaled to `4× L4` (`$2,336/mo`) at `10M req/mo` |
+| **`Arm 5` Escalated Frontier Spend (actual subset)** | `Arm 2 v3`: **`$0.897/1k`** (`192` esc, `12.52%`) · `Arm 3a e2`: **`$0.684/1k`** (`148` esc, `9.65%`) | Exact realized `gpt-6.1-sol` charges on the escalated `sealed_test` subsets divided by `1,534` original queries (`$1.375 / 1,534` and `$1.049 / 1,534`). Exceeds naive `rate × $6.56` (`$0.821` / `$0.633`) by `8%–9%` because escalated queries carry wider schemas and longer reasoning chains (selection bias). |
+| **Measured H100 LoRA SFT GPU Cost** | `Arm 3a`: **`$5.82`** · `Arm 3b`: **`$2.91`** | Actual Modal `H100` 2-epoch training bill (`results/sft_runs/*v2*.json`); amortized over a **6-month schema-drift retraining cycle** (`$0.97/mo` / `$0.49/mo`) |
+| **SME Data-Prep & Verification Scenarios (`5,572` rows)** | `$0/ex` (`$0`) · `$5/ex` (`$27,860`) · `$15/ex` (`$83,580`) | Amortized over 6 months (including `$0.97/mo` GPU): `$0.97/mo`, `$4,644.30/mo`, `$13,930.97/mo` |
 
 ---
 
 ### 1.2 Scenario A — Organic Verified Logs (`$0 / example` SME Data Prep)
 
-*Applies when the enterprise already possesses clean, execution-verified SQL query logs (e.g., dbt / BI analyst audit trails).*
+*Applies when the enterprise already possesses clean, execution-verified SQL query logs (e.g., dbt / BI analyst audit trails). Both Zero-SFT and SFT cascades use expected mean serverless H100 compute, actual escalated Frontier subset spend, and symmetrical dedicated `1× H100` availability.*
 
 | Deployment Architecture | `sealed_test` EX | Online p50 / p95 (`H100` or API) | `10k / mo` | `100k / mo` | `1M / mo` | `10M / mo` |
 |---|---:|---|---:|---:|---:|---:|
 | **Arm 4**: Pure `gpt-6.1-sol (medium)` *(realized)* | 66.5% | `2.72s / 5.27s` | `$65.6` | `$656` | `$6,560` | `$65,598` |
 | **Arm 4**: Pure `gpt-6.1-sol` *(67% cache sensitivity)* | 66.5% | `2.72s / 5.27s` | `$31.5` | `$315` | `$3,148` | `$31,484` |
-| **Arm 5 (Locked, Zero-SFT)**: Serverless `Arm 2 v3 -> gpt-6.1-sol` | 63.8% | `0.42s / ~5.7s` | `$12.9` | `$129` | `$1,286` | `$12,863` |
-| **Arm 5 (SFT)**: Serverless `Arm 3a -> gpt-6.1-sol` | **66.4%** | `0.50s / ~5.8s` | **`$12.7`** | **`$119`** | **`$1,179`** | `$11,778` |
-| **Arm 5 (SFT)**: Dedicated `1× H100` `Arm 3a -> gpt-6.1-sol` | **66.4%** | `0.50s / ~5.8s` | `$2,890` | `$2,947` | `$3,513` | **`$9,170`** |
-| **Arm 3a (SFT Only, VPC)**: Serverless `H100` | 60.9% | **`0.50s / 0.76s`** | `$6.5` | `$55.9` | `$550` | `$5,491` |
+| **Arm 5 (Locked, Zero-SFT)**: Serverless `Arm 2 v3 -> gpt-6.1-sol` | 63.8% | `0.42s / ~5.7s` | `$13.9` | `$139` | `$1,395` | `$13,949` |
+| **Arm 5 (Locked, Zero-SFT)**: Dedicated `1× H100` `Arm 2 v3 -> gpt-6.1-sol` | 63.8% | `0.42s / ~5.7s` | `$2,892` | `$2,973` | `$3,780` | `$11,849` |
+| **Arm 5 (SFT)**: Serverless `Arm 3a -> gpt-6.1-sol` | **66.4%** | `0.50s / ~5.8s` | **`$13.8`** | **`$129`** | **`$1,285`** | `$12,836` |
+| **Arm 5 (SFT)**: Dedicated `1× H100` `Arm 3a -> gpt-6.1-sol` | **66.4%** | `0.50s / ~5.8s` | `$2,891` | `$2,953` | `$3,568` | **`$9,720`** |
+| **Arm 3a (SFT Only, VPC)**: Serverless `H100` | 60.9% | **`0.50s / 0.76s`** | `$7.0` | `$61.0` | `$601` | `$6,001` |
 | **Arm 3a (SFT Only, VPC)**: Dedicated `1× H100` | 60.9% | **`0.50s / 0.76s`** | `$2,884` | `$2,884` | `$2,884` | **`$2,884`** |
-| **Arm 3b (Compact SFT, VPC)**: Dedicated `L4` (`4× L4` @ `10M`) | 58.6% | `2.42s / 3.91s` | `$584` | `$584` | `$584` | `$2,334` |
+| **Arm 3b (Compact SFT, VPC)**: Dedicated `L4` (`4× L4` @ `10M`) | 58.6% | `2.42s / 3.91s` | `$584` | `$584` | `$584` | `$2,336` |
 
 **Takeaways (`$0/ex` Data Prep)**:
-- Serverless `Arm 5 (Arm 3a -> gpt-6.1-sol)` reaches **`99.8%` of frontier EX (`66.36%` vs `66.49%`)**, breaks even against pure frontier at **`180 req/mo`**, and beats zero-SFT `Arm 5 (Arm 2 -> gpt-6.1-sol)` on both accuracy (`+2.61pp`) and cost above **`8,933 req/mo`**.
-- Dedicated `1× H100` (`$2,883/mo`) beats Serverless H100 (`$0.549/1k` active compute) starting at **`5.25M req/mo`**.
+- Serverless `Arm 5 (Arm 3a -> gpt-6.1-sol)` (`$1.284/1k + $0.97/mo`) reaches **`99.8%` of frontier EX (`66.36%` vs `66.49%`)**, breaks even against pure frontier at **`184 req/mo`**, and beats serverless zero-SFT `Arm 5 (Arm 2 -> gpt-6.1-sol)` (`$1.395/1k`) on both accuracy (`+2.61pp`) and cost above **`8,711 req/mo`**.
+- Dedicated `1× H100` (`$2,883.50/mo`) beats Serverless H100 starting at **`4.81M req/mo`** for SFT `Arm 3a` (`$0.600/1k`) and **`5.79M req/mo`** for Zero-SFT `Arm 2 v3` (`$0.498/1k`).
 
 ---
 
 ### 1.3 Scenario B & C — Paid SME Data Curation (`$5/ex` and `$15/ex`, 6-Month Schema-Drift Cycle)
 
-*Because H100 GPU training costs only `$5.82`, SME labeling (`5,572 × $5 = $27,860` or `× $15 = $83,580`) completely dominates SFT economics:*
+*Because H100 GPU training costs only `$5.82`, SME labeling (`5,572 × $5 = $27,860` or `× $15 = $83,580`) completely dominates SFT economics. With symmetrical dedicated H100 availability for both cascades, paid SME labeling widens Zero-SFT's TCO lead even further at `10M/mo`:*
 
-| SME Data Cost (Amortized / mo) | Volume | Pure `Arm 4` (`gpt-6.1-sol`) | Zero-SFT `Arm 5` (`Arm 2 -> 6.1`) | SFT `Arm 5` (`Arm 3a -> 6.1`, SL) | SFT `Arm 5` (`Arm 3a -> 6.1`, Ded H100) | Lowest-TCO Winner |
-|---|---|---:|---:|---:|---:|---|
-| **`$5 / ex`** (`$4,644 / mo`) | `10k / mo` | `$65.6` | **`$12.9`** | `$4,656` | `$7,534` | **Zero-SFT `Arm 5`** |
-| **`$5 / ex`** (`$4,644 / mo`) | `100k / mo` | `$656` | **`$129`** | `$4,762` | `$7,590` | **Zero-SFT `Arm 5`** |
-| **`$5 / ex`** (`$4,644 / mo`) | `1M / mo` | `$6,560` | **`$1,286`** | `$5,822` | `$8,156` | **Zero-SFT `Arm 5`** *(SFT beats Pure A4 > `863k/mo`)* |
-| **`$5 / ex`** (`$4,644 / mo`) | `10M / mo` | `$65,598` | **`$12,863`** | `$16,421` | `$13,813` | **Zero-SFT `Arm 5`** *(Ded SFT `Arm 5` is `+$950/mo` for `+2.61pp` EX!)* |
-| **`$15 / ex`** (`$13,931 / mo`) | `10k / mo` | `$65.6` | **`$12.9`** | `$13,943` | `$16,820` | **Zero-SFT `Arm 5`** |
-| **`$15 / ex`** (`$13,931 / mo`) | `100k / mo` | `$656` | **`$129`** | `$14,049` | `$16,877` | **Zero-SFT `Arm 5`** |
-| **`$15 / ex`** (`$13,931 / mo`) | `1M / mo` | `$6,560` | **`$1,286`** | `$15,109` | `$17,443` | **Zero-SFT `Arm 5`** |
-| **`$15 / ex`** (`$13,931 / mo`) | `10M / mo` | `$65,598` | **`$12,863`** | `$25,708` | `$23,100` | **Zero-SFT `Arm 5`** *(SFT beats Pure A4 > `2.59M/mo`)* |
+| SME Data Cost (Amortized / mo) | Volume | Pure `Arm 4` (`gpt-6.1-sol`) | Zero-SFT `Arm 5` (SL) | Zero-SFT `Arm 5` (Ded H100) | SFT `Arm 5` (SL) | SFT `Arm 5` (Ded H100) | Lowest-TCO Winner |
+|---|---|---:|---:|---:|---:|---:|---|
+| **`$5 / ex`** (`$4,644.30 / mo`) | `10k / mo` | `$65.6` | **`$13.9`** | `$2,892` | `$4,657` | `$7,535` | **Zero-SFT `Arm 5` (SL)** |
+| **`$5 / ex`** (`$4,644.30 / mo`) | `100k / mo` | `$656` | **`$139`** | `$2,973` | `$4,773` | `$7,596` | **Zero-SFT `Arm 5` (SL)** |
+| **`$5 / ex`** (`$4,644.30 / mo`) | `1M / mo` | `$6,560` | **`$1,395`** | `$3,780` | `$5,928` | `$8,211` | **Zero-SFT `Arm 5` (SL)** *(SFT beats Pure A4 > `880k/mo`)* |
+| **`$5 / ex`** (`$4,644.30 / mo`) | `10M / mo` | `$65,598` | `$13,949` | **`$11,849`** | `$17,480` | `$14,363` | **Zero-SFT `Arm 5` (Ded)** *(Ded SFT is `+$2,514/mo` for `+2.61pp` EX; break-even > `21.8M/mo`)* |
+| **`$15 / ex`** (`$13,930.97 / mo`) | `10k / mo` | `$65.6` | **`$13.9`** | `$2,892` | `$13,944` | `$16,821` | **Zero-SFT `Arm 5` (SL)** |
+| **`$15 / ex`** (`$13,930.97 / mo`) | `100k / mo` | `$656` | **`$139`** | `$2,973` | `$14,059` | `$16,883` | **Zero-SFT `Arm 5` (SL)** |
+| **`$15 / ex`** (`$13,930.97 / mo`) | `1M / mo` | `$6,560` | **`$1,395`** | `$3,780` | `$15,215` | `$17,498` | **Zero-SFT `Arm 5` (SL)** |
+| **`$15 / ex`** (`$13,930.97 / mo`) | `10M / mo` | `$65,598` | `$13,949` | **`$11,849`** | `$26,766` | `$23,650` | **Zero-SFT `Arm 5` (Ded)** *(SFT beats Pure A4 > `2.64M/mo`)* |
 
 **Executive TCO Rule**:
-1. **GPU training cost is negligible (`$3–$6`); SME curation is the gate.** Without organic verified logs (`$0/ex`), never fine-tune below `~1M–3M req/mo` solely for cost savings—ship **Zero-SFT `Arm 5` (`Arm 2 v3 -> Frontier`)** on day one (`5x–6.5x` cheaper than pure frontier at **every** traffic tier).
-2. **Pay for SFT when** (a) you already have clean production query logs (`$0/ex`, breaking even at `<10k req/mo`), (b) you require **100% VPC / air-gapped** serving or sub-second p95 (`387–764 ms` on H100 vs `5.27s` API tail), or (c) volume exceeds `~5M–10M req/mo` where `+2.61pp` EX and a 94% reduction in SQL timeouts (`51 -> 3` in cascade; `0` standalone) justify a modest fixed labeling budget.
+1. **GPU training cost is negligible (`$3–$6`); SME curation is the gate.** Without organic verified logs (`$0/ex`), never fine-tune below `~1M–3M req/mo` solely for cost savings—ship **Zero-SFT `Arm 5` (`Arm 2 v3 -> Frontier`)** on day one (`4.7x–5.5x` cheaper than pure frontier in online serving, and `6.5x` in offline batch, beating paid-label SFT across the entire `10k–10M/mo` range).
+2. **Pay for SFT when** (a) you already have clean production query logs (`$0/ex`, breaking even against Zero-SFT at `8,711 req/mo` and reaching `$9,720/mo` at `10M/mo`), (b) you require **100% VPC / air-gapped** serving or sub-second p95 (`387–764 ms` on H100 vs `5.27s` API tail), or (c) high-volume workloads value `+2.61pp` EX and a 94% reduction in SQL timeouts (`51 -> 3` in cascade; `0` standalone) enough to justify `+$2,514/mo` over dedicated Zero-SFT at `10M/mo` (`$5/ex`).
 
 ---
 

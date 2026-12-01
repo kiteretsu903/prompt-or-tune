@@ -1,8 +1,8 @@
 """Render three deterministic release charts from compact archived metadata.
 
 Run with: uv run --with matplotlib python scripts/render_charts.py --root . --out-dir /tmp/charts
-Matplotlib is optional and imported only when rendering. Completed-request latency,
-routing and TCO figures are the locked release-brief values; ledger summaries retain
+Matplotlib is optional and imported only when rendering. Costs and TCO derive from
+compact archives and locked completed-request probe means. Ledger summaries retain
 all attempts and must not be substituted for completed-request latency statistics.
 """
 
@@ -17,6 +17,19 @@ VIOLET = "#7C3AED"
 ROSE = "#E11D48"
 INK = "#1E293B"
 
+L4_RATE_PER_HR = 0.80
+H100_RATE_PER_HR = 3.95
+# Measured sealed_test escalated-subset spend / total Arm 4 v3 spend.
+ARM2_ESCALATED_FRONTIER_SHARE = 1.375346 / 10.062760
+ARM3A_ESCALATED_FRONTIER_SHARE = 1.048518 / 10.062760
+# Exact completed-request means (49-50 non-error warm HTTP probe requests).
+# The archived probe summaries include errors and do not contain these means.
+COMPLETED_MEAN_MS = (
+    ("Arm 2 v3", 3712.508017, 454.167431),
+    ("Arm 3a", 3349.600782, 546.864082),
+    ("Arm 3b", 2496.782432, 413.576986),
+)
+
 # Filenames distinguish compact seeds, which share the same ledger arm name.
 ARMS = {
     "Arm 0": ("arm0_naive_ddl_qwen3_4b", 49.67, None),
@@ -29,8 +42,47 @@ ARMS = {
 }
 
 
+def compute_symmetrical_tco(
+    a4_unit_cost_usd, h100_arm2_sl_per_1k, h100_arm3a_sl_per_1k,
+    arm2_escalated_frontier_per_1k, arm3a_escalated_frontier_per_1k,
+    sft_gpu_cost_usd, kept_examples, dedicated_h100_mo=730 * H100_RATE_PER_HR,
+    amort_months=6, volumes=(10_000, 100_000, 1_000_000, 10_000_000),
+) -> dict:
+    """Expected monthly BI spend with the same serving choice for both cascades."""
+    def serving(h100_sl, frontier, k):
+        return min((h100_sl + frontier) * k, dedicated_h100_mo + frontier * k)
+
+    tco = {
+        "Pure Arm 4": [a4_unit_cost_usd * v / 1000.0 for v in volumes],
+        "Zero-SFT Arm 5": [
+            serving(h100_arm2_sl_per_1k, arm2_escalated_frontier_per_1k, v / 1000.0)
+            for v in volumes
+        ],
+    }
+    sft_serving = [
+        serving(h100_arm3a_sl_per_1k, arm3a_escalated_frontier_per_1k, v / 1000.0)
+        for v in volumes
+    ]
+    for price, suffix in ((0, "organic logs"), (5, "SME"), (15, "SME")):
+        amortized = (sft_gpu_cost_usd + price * kept_examples) / amort_months
+        tco[f"SFT Arm 5 (${price}/ex {suffix})"] = [amortized + cost for cost in sft_serving]
+    savings_per_request = (
+        a4_unit_cost_usd - (h100_arm3a_sl_per_1k + arm3a_escalated_frontier_per_1k)
+    ) / 1000.0
+    return {
+        "tco": tco,
+        "tco_meta": {
+            "volumes": volumes,
+            "be_5_vs_a4_req_mo": (
+                (sft_gpu_cost_usd + 5 * kept_examples) / amort_months / savings_per_request
+                if savings_per_request > 0 else math.inf
+            ),
+        },
+    }
+
+
 def load_chart_data(root: Path) -> dict:
-    """Load and validate headline EX and denominators without importing matplotlib."""
+    """Validate compact archives and derive chart costs without importing matplotlib."""
     manifest = json.loads((Path(root) / "results/ledger_manifest.json").read_text())
     if manifest["schema_version"] != "bird-ledger-manifest-v1":
         raise ValueError("Unexpected ledger manifest schema_version")
@@ -63,6 +115,20 @@ def load_chart_data(root: Path) -> dict:
                 "unit_cost_usd": summary["total_cost_usd"] * 1000 / summary["n"],
                 "sql_timeouts": round(summary["sql_timeout_rate"] * summary["n"]),
             }
+    sft_path = Path(root) / "results/sft_runs/arm3a_matched_v2_seed42.json"
+    try:
+        sft = json.loads(sft_path.read_text())
+        sft_gpu_cost_usd = sft["estimated_gpu_cost_usd"]
+        kept_examples = sft["token_stats"]["kept_examples"]
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise ValueError(f"Cannot read SFT cost inputs from {sft_path}: {exc}") from exc
+    if (type(sft_gpu_cost_usd) not in (int, float)
+            or not math.isfinite(sft_gpu_cost_usd) or sft_gpu_cost_usd <= 0):
+        raise ValueError(f"{sft_path}: estimated_gpu_cost_usd must be finite and positive")
+    if type(kept_examples) is not int or kept_examples <= 0:
+        raise ValueError(f"{sft_path}: kept_examples must be a positive integer")
+    data["sft_gpu_cost_usd"] = float(sft_gpu_cost_usd)
+    data["kept_examples"] = kept_examples
     # These completed-only statistics are explicitly supplied by the release brief.
     data["latency"] = [
         {"label": label, "p50": p50, "p95": p95, "color": color}
@@ -71,11 +137,19 @@ def load_chart_data(root: Path) -> dict:
             ("L4 / Arm 3a", 3080, 4691, ROSE),
             ("L4 / Arm 3b", 2422, 3911, ROSE),
             ("OpenAI / gpt-6.1-sol med", 2722, 5270, SLATE),
-            ("H100 / Arm 3a", 501, 764, INDIGO),
+            ("H100 / Arm 3a", 500, 764, INDIGO),
             ("H100 / Arm 2 v3", 424, 692, INDIGO),
             ("H100 / Arm 3b", 387, 647, INDIGO),
         ]
     ]
+    data["serverless_compute"] = []
+    for label, l4_mean_ms, h100_mean_ms in COMPLETED_MEAN_MS:
+        l4 = l4_mean_ms * L4_RATE_PER_HR / 3600.0
+        h100 = h100_mean_ms * H100_RATE_PER_HR / 3600.0
+        data["serverless_compute"].append({
+            "label": label, "l4": l4, "h100": h100,
+            "saving_pct": (1 - h100 / l4) * 100,
+        })
     data["routing"] = [
         {"label": label, "ex_pct": ex, "frontier_pct": calls, "color": color}
         for label, ex, calls, color in [
@@ -87,13 +161,29 @@ def load_chart_data(root: Path) -> dict:
             ("Pure Frontier Arm 4", 70.21, 100, ROSE),
         ]
     ]
-    data["tco"] = {
-        "Pure Arm 4": [65.6, 656, 6560, 65598],
-        "Zero-SFT Arm 5": [12.9, 129, 1286, 12863],
-        "SFT Arm 5 ($0/ex organic logs)": [12.7, 119, 1179, 9170],
-        "SFT Arm 5 ($5/ex SME)": [4656, 4762, 5822, 13813],
-        "SFT Arm 5 ($15/ex SME)": [13943, 14049, 15109, 23100],
+    a4_cost = data["sealed_test"]["Arm 4 v3"]["unit_cost_usd"]
+    arm2_frontier = ARM2_ESCALATED_FRONTIER_SHARE * a4_cost
+    arm3a_frontier = ARM3A_ESCALATED_FRONTIER_SHARE * a4_cost
+    cascade_points = {
+        "Arm 5 Zero-SFT": (
+            data["sealed_test"]["Arm 2 v3"]["unit_cost_usd"] + arm2_frontier, 63.75),
+        "Arm 5 (SFT)": (
+            data["sealed_test"]["Arm 3a (s42)"]["unit_cost_usd"] + arm3a_frontier, 66.36),
     }
+    arm5_cost, arm5_ex = cascade_points["Arm 5 (SFT)"]
+    data["cascade"] = {
+        "points": cascade_points,
+        "pct_of_frontier": arm5_ex / data["sealed_test"]["Arm 4 v3"]["ex_pct"] * 100,
+        "cheaper_x": a4_cost / arm5_cost,
+    }
+    data.update(compute_symmetrical_tco(
+        a4_unit_cost_usd=a4_cost,
+        h100_arm2_sl_per_1k=data["serverless_compute"][0]["h100"],
+        h100_arm3a_sl_per_1k=data["serverless_compute"][1]["h100"],
+        arm2_escalated_frontier_per_1k=arm2_frontier,
+        arm3a_escalated_frontier_per_1k=arm3a_frontier,
+        sft_gpu_cost_usd=sft_gpu_cost_usd, kept_examples=kept_examples,
+    ))
     return data
 
 
@@ -125,7 +215,7 @@ def _pareto(plt, data):
     fig.text(0.09, 0.89, "sealed_test: n=1,534 across 11 unseen databases", color=SLATE)
     points = {name: (row["unit_cost_usd"], row["ex_pct"])
               for name, row in data["sealed_test"].items() if name != "Arm 3b (s123)"}
-    points.update({"Arm 5 Zero-SFT": (1.00, 63.75), "Arm 5 (SFT)": (0.81, 66.36)})
+    points.update(data["cascade"]["points"])
     frontier = ["Arm 0", "Arm 1", "Arm 2 v3", "Arm 3a (s42)",
                 "Arm 5 (SFT)", "Arm 4 v3"]
     ax.plot(*zip(*(points[name] for name in frontier), strict=True),
@@ -139,11 +229,14 @@ def _pareto(plt, data):
                            "Arm 2 v3": (0.19, 55.5), "Arm 3b (s42)": (0.22, 59),
                            "Arm 5 Zero-SFT": (1.35, 61.3)}.items():
         _callout(ax, name, points[name], position)
-    _callout(ax, "Arm 3a (s42)\n0 SQLite timeouts", points["Arm 3a (s42)"],
+    _callout(ax, f"Arm 3a (s42)\n{data['sealed_test']['Arm 3a (s42)']['sql_timeouts']} SQLite timeouts",
+             points["Arm 3a (s42)"],
              (0.065, 65), INDIGO)
-    _callout(ax, "Arm 5 (SFT)\n99.8% of Frontier at 8.1x lower cost", points["Arm 5 (SFT)"],
+    _callout(ax, f"Arm 5 (SFT)\n{data['cascade']['pct_of_frontier']:.1f}% of Frontier "
+             f"at {data['cascade']['cheaper_x']:.1f}x lower cost", points["Arm 5 (SFT)"],
              (0.32, 68), VIOLET)
-    _callout(ax, "Arm 4 v3\n51 SQLite 30s timeouts", points["Arm 4 v3"], (2.1, 57.5), ROSE)
+    _callout(ax, f"Arm 4 v3\n{data['sealed_test']['Arm 4 v3']['sql_timeouts']} SQLite 30s timeouts",
+             points["Arm 4 v3"], (2.1, 57.5), ROSE)
     ax.set(xscale="log", xlim=(0.06, 10), ylim=(46, 70),
            xlabel="Unit cost per 1k requests (USD, log scale)", ylabel="Execution accuracy (EX)")
     ax.set_xticks([0.06, 0.1, 0.2, 0.5, 1, 2, 5, 10])
@@ -180,19 +273,19 @@ def _latency(plt, data):
     left.set_xticks([0, 2000, 4000, 6000])
     left.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:,.0f}"))
     _style(left, "x")
-    labels = ["Arm 2 v3", "Arm 3a", "Arm 3b"]
-    # Rounded cost figures supplied by the brief, based on unrounded measured latency.
-    for i, (l4, h100, cheaper) in enumerate([(0.745, 0.465, 38), (0.684, 0.549, 20),
-                                           (0.538, 0.425, 21)]):
+    labels = [row["label"] for row in data["serverless_compute"]]
+    for i, row in enumerate(data["serverless_compute"]):
+        l4, h100 = row["l4"], row["h100"]
         right.barh(i - 0.17, l4, height=0.28, color=ROSE, label="L4" if i == 0 else None)
         right.barh(i + 0.17, h100, height=0.28, color=INDIGO, label="H100" if i == 0 else None)
         for y, value in ((i - 0.17, l4), (i + 0.17, h100)):
             right.text(value - 0.025, y, f"${value:.3f}", color="white", fontsize=8,
                        va="center", ha="right", fontweight="bold")
-        right.text(0.79, i, f"-{cheaper}%\non H100", fontsize=8, va="center", color=INDIGO)
+        right.text(0.90, i, f"-{row['saving_pct']:.1f}%\non H100",
+                   fontsize=8, va="center", color=INDIGO)
     right.set_yticks(range(3), labels, fontsize=9)
     right.invert_yaxis()
-    right.set(xlim=(0, 1.02), xlabel="Active compute cost (USD / 1k requests)")
+    right.set(xlim=(0, 1.18), xlabel="Active compute cost (USD / 1k requests)")
     right.set_title("Serverless bf16 compute cost", loc="left", fontsize=11, pad=13, fontweight="bold")
     right.set_xticks([0, 0.25, 0.5, 0.75, 1])
     right.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"${value:g}"))
@@ -200,7 +293,8 @@ def _latency(plt, data):
                  frameon=False, fontsize=8)
     _style(right, "x")
     fig.text(0.035, 0.045,
-             "Cost = p50 E2E seconds x GPU USD/s x 1,000. L4: USD 0.000222/s; H100: USD 0.001097/s.\n"
+             "Cost = mean E2E seconds x GPU USD/s x 1,000. "
+             "L4: USD 0.000222/s (GDDR6); H100: USD 0.001097/s (HBM3).\n"
              "Warm Modal probes exclude external internet RTT; cohorts differ from the OpenAI evaluation.",
              fontsize=8, color=SLATE, linespacing=1.6)
     return fig
@@ -234,7 +328,7 @@ def _routing(plt, data):
     left.set_title("Accuracy and total Frontier calls", loc="left", fontsize=11,
                    pad=13, fontweight="bold")
     _style(left, "y")
-    volumes = [10000, 100000, 1000000, 10000000]
+    volumes = data["tco_meta"]["volumes"]
     colors = [ROSE, SLATE, VIOLET, INDIGO, "#A78BFA"]
     for (label, values), color, marker in zip(data["tco"].items(), colors, ["o", "s", "o", "^", "D"], strict=True):
         right.plot(volumes, values, marker=marker, markersize=4, linewidth=1.6,
@@ -249,12 +343,21 @@ def _routing(plt, data):
     _style(right)
     right.legend(loc="upper left", bbox_to_anchor=(-0.02, -0.24), frameon=False,
                  fontsize=7, ncol=2, columnspacing=1.3, handlelength=2)
-    _callout(right, "$5/ex SFT beats pure Frontier\nabove ~863k requests/mo", (1000000, 5822),
+    be_5_vs_a4 = data["tco_meta"]["be_5_vs_a4_req_mo"]
+    sft_5_at_1m = data["tco"]["SFT Arm 5 ($5/ex SME)"][volumes.index(1_000_000)]
+    sft_0_at_10m = data["tco"]["SFT Arm 5 ($0/ex organic logs)"][volumes.index(10_000_000)]
+    _callout(right, f"$5/ex SFT beats pure Frontier\nabove ~{round(be_5_vs_a4 / 1000)}k requests/mo",
+             (1_000_000, sft_5_at_1m),
              (17000, 55000), INDIGO)
-    _callout(right, "10M: organic SFT $9,170\nwith dedicated H100", (10000000, 9170),
+    _callout(right, f"10M: organic SFT ${sft_0_at_10m:,.0f}\nwith dedicated H100",
+             (10_000_000, sft_0_at_10m),
              (150000, 70), VIOLET)
     fig.text(0.03, 0.055, "Bar labels show EX and total Frontier call %.\n"
              "Pure Frontier reference: 70.21% EX.", fontsize=8, color=SLATE, linespacing=1.6)
+    fig.text(0.56, 0.815,
+             "Symmetrical serving: min(mean serverless compute, dedicated H100)\n"
+             "plus escalated Frontier; SFT and labels amortized over 6 months.",
+             fontsize=7, color=SLATE, linespacing=1.6)
     return fig
 
 

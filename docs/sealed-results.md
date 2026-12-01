@@ -111,18 +111,18 @@ Measured sequentially over `data/processed/latency_probe_55.jsonl` (`5` items ×
 
 | Hardware & Model | Arm | Completed `n` | Avg Tok (In / Out) | TTFT p50 / p95 (ms) | E2E API Latency p50 / p95 (ms) | Speedup vs `gpt-6.1-sol` (p50 / p95) |
 |---|---|---:|---:|---:|---:|---:|
-| **Modal `L4`** (`$0.80/hr`, 300 GB/s) | `Arm 1` (compact base) | 49/55 | `2,341 / 59` | `80.5 / 521.6` | `1,830 / 3,165` *(1,775 / 2,911)* | `1.5x / 1.7x` |
+| **Modal `L4`** (`$0.80/hr`, 300 GB/s GDDR6) | `Arm 1` (compact base) | 49/55 | `2,341 / 59` | `80.5 / 521.6` | `1,830 / 3,165` *(1,775 / 2,911)* | `1.5x / 1.7x` |
 | **Modal `L4`** (`$0.80/hr`) | `Arm 2 v3` (4-shot base) | 49/55 | `3,244 / 103` | `83.6 / 561.9` | `3,354 / 5,664` *(3,246 / 5,436)* | `0.8x / 0.9x` *(slower!)* |
 | **Modal `L4`** (`$0.80/hr`) | `Arm 3a e2` (matched SFT) | 49/55 | `3,244 / 80` | `98.3 / 657.6` | `3,080 / 4,691` *(3,019 / 4,636)* | `0.9x / 1.1x` |
 | **Modal `L4`** (`$0.80/hr`) | `Arm 3b e2` (compact SFT) | 49/55 | `2,324 / 60` | `96.5 / 591.7` | `2,422 / 3,911` *(2,337 / 3,736)* | `1.1x / 1.3x` |
-| **Modal `H100`** (`$3.95/hr`, 3.35 TB/s) | `Arm 2 v3` (4-shot base) | 50/55 | `3,237 / 101` | **`23.9 / 73.1`** | `424 / 692` *(408 / 672)* | `6.4x / 7.6x` |
-| **Modal `H100`** (`$3.95/hr`) | `Arm 3a e2` (matched SFT) | 50/55 | `3,237 / 79` | `30.3 / 100.5` | `501 / 764` *(493 / 758)* | `5.4x / 6.9x` |
+| **Modal `H100`** (`$3.95/hr`, 3.35 TB/s HBM3) | `Arm 2 v3` (4-shot base) | 50/55 | `3,237 / 101` | **`23.9 / 73.1`** | `424 / 692` *(408 / 672)* | `6.4x / 7.6x` |
+| **Modal `H100`** (`$3.95/hr`) | `Arm 3a e2` (matched SFT) | 50/55 | `3,237 / 79` | `30.3 / 100.5` | `500 / 764` *(493 / 758)* | `5.4x / 6.9x` |
 | **Modal `H100`** (`$3.95/hr`) | `Arm 3b e2` (compact SFT) | 49/55 | `2,324 / 60` | **`24.6 / 90.6`** | **`387 / 647`** *(380 / 633)* | **`7.0x / 8.1x`** |
 | **OpenAI API** (`sealed_test`, `n=1,534`) | `Arm 4 v3` (`gpt-6.1-sol med`) | 1,534 | `2,680 / 120` | — *(non-stream)* | `2,722 / 5,270` | `1.0x / 1.0x` |
 
 ### Key Systems & Serving Takeaways
-1. **Do NOT blindly serve `bf16` 4B models on an `L4` expecting sub-second latency**: Memory-bandwidth limits (`300 GB/s`) put `L4` `Arm 2 v3` (`3.35s` p50 / `5.66s` p95) and `Arm 3a e2` (`3.08s` p50) *slower* than OpenAI's hosted `gpt-6.1-sol (medium)` (`2.72s` p50)! To hit sub-second enterprise interactive latency with `Qwen3-4B` in `bf16`, you need high-bandwidth HBM (`H100` delivers **`24–30 ms` TTFT** and **`387–501 ms` p50 E2E**, `5.4x–7.0x` faster than frontier) or FP8/AWQ quantization on smaller GPUs.
-2. **Measured Prompt Compression & LoRA Overhead**: Compact `Arm 3b e2` cuts E2E latency by **`-21.4%` on `L4`** (`3,080 -> 2,422 ms`) and **`-22.7%` on `H100`** (`501 -> 387 ms`) relative to `Arm 3a e2`. Unmerged runtime vLLM LoRA serving adds `+6.4 ms` p50 TTFT and `+77 ms` p50 E2E on `H100` (`Arm 3a` vs `Arm 2 v3`), which vanishes if LoRA weights are merged into base weights (`peft.merge_and_unload()`) for single-tenant deployment.
+1. **Do NOT blindly serve `bf16` 4B models on an `L4` expecting sub-second latency**: Memory-bandwidth limits (`300 GB/s` GDDR6) put `L4` `Arm 2 v3` (`3.35s` p50 / `5.66s` p95) and `Arm 3a e2` (`3.08s` p50) *slower* than OpenAI's hosted `gpt-6.1-sol (medium)` (`2.72s` p50; `2.82–2.84s` matched-ID median)! To hit sub-second enterprise interactive latency with `Qwen3-4B` in `bf16`, you need high-bandwidth HBM3 (`H100` `3.35 TB/s` delivers **`24–30 ms` TTFT** and **`387–500 ms` p50 E2E**, `5.4x–7.0x` faster than all-1,534 frontier and **18%–40% cheaper** in mean serverless compute) or FP8/AWQ quantization on smaller GPUs.
+2. **Measured Prompt Compression & LoRA Overhead**: Compact `Arm 3b e2` cuts E2E latency by **`-21.4%` on `L4`** (`3,080 -> 2,422 ms`) and **`-22.6%` on `H100`** (`500 -> 387 ms`) relative to `Arm 3a e2`. Unmerged runtime vLLM LoRA serving adds `+6.4 ms` p50 TTFT and `+76 ms` p50 E2E on `H100` (`Arm 3a` vs `Arm 2 v3`), which vanishes if LoRA weights are merged into base weights (`peft.merge_and_unload()`) for single-tenant deployment.
 
 ---
 
